@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="GTA 6 Chapter 2 walkthrough for Paradise Lost: step-by-step mission help, spoiler-tagged, with the Checking Out finale and point-of-no-return checklist.">
+<title>GTA 6 Chapter 2 Walkthrough - Mission Guide &amp; Playthrough</title>
+<style>
+/* ============================================================
+   GTA 6 CHAPTER 2 — DESIGN + GUIDE CONTENT (Subpage)
+   Visual design system from the Phase 1 foundation. Section
+   text below follows the competitor-heading research outlines
+   and is draft content for owner review; the introduction is
+   also draft text, not owner-supplied.
+   No artwork, logo, or text is copied from any other website.
+   ============================================================ */
+
+/* ---------- Design tokens ---------- */
+:root{
+  /* Surfaces */
+  --bg:            #060612;
+  --bg-header:     #04040c;
+  --bg-footer:     #08081a;
+  --surface:       #101024;
+  --surface-2:     #1a1a38;
+  --surface-input: #12122a;
+  /* Borders / dividers */
+  --border:        #23234a;
+  --border-card:   #2a2a4a;
+  --border-frame:  #1e1e4a;
+  /* Text */
+  --text:          #f5f5ff;
+  --text-body:     #c9c9da;
+  --text-muted:    #9a9ab0;
+  /* Accents */
+  --purple:        #7c3aed;
+  --violet:        #8b5cf6;
+  --pink:          #e91e8c;
+  --magenta:       #ff2e88;
+  --cyan:          #22d3ee;
+  --cyan-bright:   #00e5ff;
+  --amber:         #facc15;
+  --gradient:      linear-gradient(90deg, #7c3aed 0%, #e91e8c 100%);
+  /* Shape */
+  --radius-lg:     22px;
+  --radius-md:     16px;
+  --radius-sm:     10px;
+  --radius-pill:   999px;
+  /* Layout */
+  --frame-max:     1422px;
+  --measure:       770px;
+  --rows-max:      860px;
+  --header-h:      78px;
+  --gutter:        20px;
+  /* Type */
+  --font: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+  --lh-body:       1.6;
+}
+
+/* ---------- Base ---------- */
+*,*::before,*::after{ box-sizing:border-box; }
+html{ scroll-behavior:smooth; }
+body{
+  margin:0;
+  font-family:var(--font);
+  font-size:18px;
+  line-height:var(--lh-body);
+  font-weight:400;
+  color:var(--text-body);
+  background-color:var(--bg);
+  overflow-x:hidden;
+}
+/* Faint star-dot field (original CSS pattern, no image assets) */
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+  background-image:
+    radial-gradient(rgba(255,255,255,.13) 1px, transparent 1.5px),
+    radial-gradient(rgba(34,211,238,.12) 1px, transparent 1.5px);
+  background-size:96px 96px, 148px 148px;
+  background-position:0 0, 48px 72px;
+  opacity:.5;
+}
+h1,h2,h3,h4{ color:var(--text); margin:0; line-height:1.08; font-weight:800; }
+p{ margin:0; }
+a{ color:var(--magenta); text-decoration:none; }
+a:hover{ color:var(--text); }
+img,svg{ display:block; max-width:100%; }
+button,input{ font:inherit; }
+:focus-visible{ outline:2px solid var(--cyan); outline-offset:3px; border-radius:4px; }
+
+.skip-link{
+  position:absolute; left:16px; top:-60px; z-index:200;
+  background:var(--text); color:#060612; font-weight:700;
+  padding:10px 16px; border-radius:var(--radius-sm);
+}
+.skip-link:focus{ top:16px; }
+
+/* ---------- Outer frame ---------- */
+.frame{
+  max-width:var(--frame-max);
+  margin:12px auto 16px;
+  padding:0 var(--gutter);
+  border:1px solid var(--border-frame);
+  border-radius:var(--radius-lg);
+  background:transparent;
+}
+
+/* ---------- Header ---------- */
+.site-header{
+  position:sticky;
+  top:0;
+  z-index:100;
+  height:var(--header-h);
+  display:flex;
+  align-items:center;
+  gap:28px;
+  background:var(--bg-header);
+  border-bottom:1px solid transparent;
+  box-shadow:0 1px 0 rgba(124,58,237,.55), 0 6px 24px rgba(124,58,237,.12);
+}
+.brand{
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  line-height:1;
+  flex:0 0 auto;
+  color:var(--text);
+}
+.brand:hover{ color:var(--text); }
+.brand__line{
+  font-size:30px;
+  font-weight:900;
+  letter-spacing:.02em;
+  text-transform:uppercase;
+  white-space:nowrap;
+}
+.brand__line .brand__chapter{ color:var(--magenta); }
+.brand__sub{
+  margin-top:5px;
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:.34em;
+  text-transform:uppercase;
+  color:var(--cyan);
+  white-space:nowrap;
+}
+.main-nav{
+  margin-left:auto;
+  display:flex;
+  align-items:center;
+  gap:30px;
+}
+.main-nav a{
+  color:var(--text);
+  font-size:16px;
+  font-weight:700;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+  white-space:nowrap;
+  transition:color .2s ease;
+}
+.main-nav a:hover{ color:var(--magenta); }
+
+/* ---------- Buttons / pills ---------- */
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  border:0;
+  cursor:pointer;
+  font-size:17px;
+  font-weight:800;
+  letter-spacing:.05em;
+  text-transform:uppercase;
+  color:#fff;
+  background:var(--gradient);
+  padding:14px 27px;
+  border-radius:var(--radius-sm);
+  box-shadow:0 0 24px rgba(233,30,140,.28);
+  transition:transform .2s ease, box-shadow .2s ease, filter .2s ease;
+  white-space:nowrap;
+}
+.btn:hover{ color:#fff; filter:brightness(1.08); transform:translateY(-1px); box-shadow:0 0 32px rgba(233,30,140,.4); }
+.btn:active{ transform:translateY(0); }
+.btn--outline{
+  background:transparent;
+  color:var(--text);
+  border:1.5px solid var(--pink);
+  box-shadow:none;
+  padding:15px 32px;
+}
+.btn--outline:hover{ color:#fff; background:rgba(233,30,140,.12); filter:none; box-shadow:none; }
+.pill{
+  display:inline-flex;
+  align-items:center;
+  padding:6px 14px;
+  border-radius:var(--radius-pill);
+  font-size:13px;
+  font-weight:800;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:#fff;
+  background:var(--gradient);
+}
+.pill--ghost{
+  background:rgba(6,6,18,.72);
+  border:1px solid var(--cyan);
+  color:var(--cyan);
+}
+.pill--amber{
+  background:rgba(6,6,18,.72);
+  border:1px solid var(--amber);
+  color:var(--amber);
+}
+
+/* Hamburger (mobile) */
+.nav-toggle{
+  display:none;
+  margin-left:auto;
+  width:48px; height:48px;
+  border:1px solid var(--border-card);
+  border-radius:var(--radius-sm);
+  background:transparent;
+  cursor:pointer;
+  align-items:center;
+  justify-content:center;
+}
+.nav-toggle span{
+  display:block;
+  width:22px; height:2px;
+  background:var(--text);
+  border-radius:2px;
+  position:relative;
+  transition:background .2s ease;
+}
+.nav-toggle span::before,
+.nav-toggle span::after{
+  content:"";
+  position:absolute; left:0;
+  width:22px; height:2px;
+  background:var(--text);
+  border-radius:2px;
+  transition:transform .2s ease, top .2s ease;
+}
+.nav-toggle span::before{ top:-7px; }
+.nav-toggle span::after{ top:7px; }
+.nav-toggle[aria-expanded="true"] span{ background:transparent; }
+.nav-toggle[aria-expanded="true"] span::before{ top:0; transform:rotate(45deg); }
+.nav-toggle[aria-expanded="true"] span::after{ top:0; transform:rotate(-45deg); }
+
+/* ---------- Sections / rhythm ---------- */
+.section{ padding:96px 0; }
+.section + .section{ border-top:1px solid var(--border); }
+.section--tight{ padding:72px 0; }
+.eyebrow{
+  font-size:15px;
+  font-weight:700;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:var(--cyan);
+  margin-bottom:18px;
+}
+.section h2{
+  font-size:clamp(30px, 4vw, 40px);
+  text-transform:uppercase;
+  letter-spacing:.01em;
+  margin-bottom:28px;
+}
+.section h2.boxed{
+  display:inline-block;
+  font-size:clamp(24px, 3vw, 30px);
+  border:2px solid #fff;
+  border-radius:7px;
+  padding:12px 20px;
+  background:transparent;
+}
+.lede{
+  font-size:19px;
+  font-weight:600;
+  color:var(--text);
+}
+.meta{
+  font-size:15px;
+  color:var(--text-muted);
+}
+.narrow{
+  max-width:var(--measure);
+  margin:0 auto;
+}
+.narrow p + p{ margin-top:20px; }
+.narrow a{ font-weight:600; }
+
+/* ---------- Hero ---------- */
+.hero{ padding:56px 0 96px; }
+.hero-media{
+  position:relative;
+  aspect-ratio:16/9;
+  border-radius:var(--radius-lg);
+  overflow:hidden;
+  background:
+    radial-gradient(120% 140% at 18% 0%, rgba(124,58,237,.55) 0%, transparent 55%),
+    radial-gradient(120% 140% at 88% 100%, rgba(233,30,140,.5) 0%, transparent 55%),
+    linear-gradient(135deg, #141433 0%, #1a1a38 52%, #241031 100%);
+  border:1px solid var(--border);
+}
+.hero-media::after{
+  content:"";
+  position:absolute; inset:0;
+  background:linear-gradient(180deg, transparent 52%, rgba(0,0,0,.62) 100%);
+}
+.hero-media__label{
+  position:absolute;
+  top:50%; left:50%;
+  transform:translate(-50%,-50%);
+  z-index:1;
+  font-size:14px;
+  font-weight:700;
+  letter-spacing:.3em;
+  text-transform:uppercase;
+  color:rgba(245,245,255,.75);
+  text-align:center;
+  padding:0 20px;
+}
+.hero-media__scrim-title{
+  position:absolute;
+  left:28px; right:28px; bottom:24px;
+  z-index:2;
+  font-size:clamp(22px, 3.4vw, 34px);
+  font-weight:800;
+  text-transform:uppercase;
+  color:#fff;
+  line-height:1.15;
+}
+.hero-media--photo{ margin:0; }
+.hero-media--photo::after{ display:none; }
+.hero-media--photo img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+.section-media{
+  margin:28px 0 0;
+  border-radius:var(--radius-lg);
+  overflow:hidden;
+}
+.section-media img{
+  display:block;
+  width:100%;
+  height:auto;
+}
+.hero-body{ margin-top:40px; }
+.hero-body h1{
+  font-size:clamp(44px, 6.4vw, 68px);
+  font-weight:900;
+  text-transform:uppercase;
+  line-height:1.05;
+  letter-spacing:.005em;
+  margin:0 0 22px;
+}
+.hero-body h1 .accent{ color:var(--magenta); }
+.hero-body .lede{ max-width:820px; }
+.hero-body>p:not(.eyebrow){
+  text-align:center;
+  margin-inline:auto;
+}
+.hero-body p + p{ margin-top:20px; }
+.hero-body .meta{ margin-top:18px; }
+.hero-actions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:16px;
+  margin-top:30px;
+}
+
+/* ---------- Card grid ---------- */
+.card-grid{
+  display:grid;
+  grid-template-columns:repeat(3, 1fr);
+  gap:24px;
+}
+.card{
+  display:flex;
+  flex-direction:column;
+  min-width:0;
+}
+.card__media{
+  position:relative;
+  aspect-ratio:16/10;
+  border-radius:var(--radius-md);
+  overflow:hidden;
+  background:linear-gradient(135deg, #1a1a38 0%, #2a1550 55%, #3a1040 100%);
+  border:1px solid var(--border);
+}
+.card__media--b{ background:linear-gradient(135deg, #0d2b3a 0%, #12294a 55%, #1a1a38 100%); }
+.card__media--c{ background:linear-gradient(135deg, #33102e 0%, #461a3a 55%, #1a1a38 100%); }
+.card__media::after{
+  content:"";
+  position:absolute; inset:0;
+  background:linear-gradient(180deg, transparent 46%, rgba(0,0,0,.66) 100%);
+}
+.card__media-label{
+  position:absolute;
+  top:50%; left:50%;
+  transform:translate(-50%,-50%);
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:.26em;
+  text-transform:uppercase;
+  color:rgba(245,245,255,.7);
+  text-align:center;
+  padding:0 16px;
+}
+.card__media .pill{ position:absolute; left:16px; bottom:16px; z-index:2; }
+.card__title{
+  font-size:26px;
+  font-weight:800;
+  line-height:1.2;
+  margin:18px 0 10px;
+}
+.card__title a{ color:var(--text); }
+.card__title a:hover{ color:var(--magenta); }
+.card__text{ font-size:17px; }
+.card__link{
+  display:inline-block;
+  margin-top:14px;
+  font-weight:700;
+  font-size:16px;
+}
+.load-more{
+  display:flex;
+  justify-content:center;
+  margin-top:48px;
+}
+
+/* ---------- Detail rows ---------- */
+.rows{
+  max-width:var(--rows-max);
+  margin:0 auto;
+  display:flex;
+  flex-direction:column;
+  gap:80px;
+}
+.row{
+  display:grid;
+  grid-template-columns:300px 1fr;
+  gap:36px;
+  align-items:start;
+}
+.row__media{
+  aspect-ratio:16/10;
+  border-radius:var(--radius-md);
+  background:linear-gradient(135deg, #1a1a38 0%, #2a1550 100%);
+  border:1px solid var(--border);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:.26em;
+  text-transform:uppercase;
+  color:rgba(245,245,255,.65);
+  text-align:center;
+  padding:16px;
+}
+.row__index{
+  font-size:15px;
+  font-weight:800;
+  letter-spacing:.14em;
+  color:var(--text-muted);
+  text-transform:uppercase;
+}
+.row h3{
+  font-size:clamp(24px, 3vw, 29px);
+  margin:10px 0 12px;
+}
+.row p + p{ margin-top:14px; }
+
+/* ---------- Info cards ---------- */
+.info-grid{
+  display:grid;
+  grid-template-columns:repeat(2, 1fr);
+  gap:16px;
+}
+.info-card{
+  background:var(--surface);
+  border:1px solid var(--border-card);
+  border-radius:var(--radius-md);
+  padding:28px;
+}
+.info-card h3{ font-size:24px; margin-bottom:12px; }
+.info-card p + p{ margin-top:12px; }
+.info-card--wide{ grid-column:1 / -1; }
+
+/* ---------- Guide list / FAQ ---------- */
+.guide-list{
+  list-style:none;
+  margin:18px 0 0;
+  padding:0;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+.guide-list li{
+  position:relative;
+  padding-left:22px;
+  color:var(--text);
+  font-weight:600;
+}
+.guide-list li::before{
+  content:"";
+  position:absolute;
+  left:0;
+  top:.62em;
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  background:var(--gradient);
+}
+.faq-item{
+  padding:30px 0;
+  border-top:1px solid var(--border);
+}
+.faq-item:first-child{ border-top:0; padding-top:0; }
+.faq-item h3{
+  font-size:clamp(22px, 2.6vw, 26px);
+  line-height:1.25;
+  margin-bottom:12px;
+}
+.faq-item p + p{ margin-top:14px; }
+
+/* ---------- Newsletter ---------- */
+.newsletter{ text-align:left; }
+.newsletter h2{ margin-bottom:14px; }
+.newsletter p{ max-width:640px; }
+.newsletter-form{
+  display:flex;
+  gap:12px;
+  max-width:640px;
+  margin-top:26px;
+}
+.newsletter-form input{
+  flex:1 1 auto;
+  min-width:0;
+  height:52px;
+  padding:0 18px;
+  color:var(--text);
+  background:var(--surface-input);
+  border:1px solid var(--violet);
+  border-radius:var(--radius-sm);
+}
+.newsletter-form input::placeholder{ color:var(--text-muted); }
+.newsletter-note{ margin-top:14px; font-size:15px; color:var(--text-muted); }
+
+/* ---------- Footer ---------- */
+.site-footer{
+  border-top:1px solid var(--border);
+  background:var(--bg-footer);
+  padding:64px 0 0;
+}
+.footer-grid{
+  display:grid;
+  grid-template-columns:1.3fr 1fr 1.2fr;
+  gap:48px;
+  padding-bottom:56px;
+}
+.footer-brand p{ margin-top:16px; font-size:17px; max-width:340px; }
+.social-row{
+  display:flex;
+  gap:12px;
+  margin-top:24px;
+}
+.social-btn{
+  width:44px; height:44px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  border:1px solid var(--border-card);
+  border-radius:50%;
+  color:var(--text-body);
+  transition:border-color .2s ease, color .2s ease;
+}
+.social-btn:hover{ border-color:var(--magenta); color:#fff; }
+.social-btn svg{ width:19px; height:19px; }
+.footer-col h3{
+  font-size:19px;
+  font-weight:800;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  margin-bottom:20px;
+}
+.footer-links{
+  list-style:none;
+  margin:0; padding:0;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+.footer-links a{
+  color:var(--text-body);
+  font-size:17px;
+}
+.footer-links a:hover{ color:var(--magenta); }
+.footer-legal{
+  border-top:1px solid var(--border);
+  padding:26px 0 30px;
+  font-size:15px;
+  color:var(--text-muted);
+}
+.footer-legal nav{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px 0;
+  margin-bottom:14px;
+}
+.footer-legal nav a{ color:var(--text-body); font-size:15px; }
+.footer-legal nav a:hover{ color:var(--magenta); }
+.footer-legal nav span{ margin:0 10px; color:var(--text-muted); }
+.footer-legal p + p{ margin-top:8px; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1080px){
+  .card-grid{ grid-template-columns:repeat(2, 1fr); }
+  .footer-grid{ grid-template-columns:1fr 1fr; }
+  .footer-col--news{ grid-column:1 / -1; }
+}
+@media (max-width: 900px){
+  body{ font-size:17px; }
+  .nav-toggle{ display:inline-flex; }
+  .main-nav{
+    display:none;
+    position:absolute;
+    top:calc(var(--header-h) - 1px);
+    left:0; right:0;
+    flex-direction:column;
+    align-items:stretch;
+    gap:0;
+    padding:12px 20px 20px;
+    background:var(--bg-header);
+    border-bottom:1px solid var(--border);
+    box-shadow:0 24px 32px rgba(0,0,0,.45);
+  }
+  .main-nav.is-open{ display:flex; }
+  .main-nav a{
+    padding:14px 4px;
+    border-bottom:1px solid var(--border);
+    font-size:17px;
+  }
+  .main-nav a:last-child{ border-bottom:0; }
+  .main-nav .btn{ margin-top:16px; width:100%; }
+  .site-header{ gap:16px; }
+  .section{ padding:72px 0; }
+  .hero{ padding:40px 0 72px; }
+}
+@media (max-width: 640px){
+  .frame{ margin:8px auto 12px; padding:0 14px; }
+  .brand__line{ font-size:24px; }
+  .brand__sub{ font-size:9px; letter-spacing:.28em; }
+  .card-grid{ grid-template-columns:1fr; }
+  .row{ grid-template-columns:1fr; gap:20px; }
+  .rows{ gap:56px; }
+  .info-grid{ grid-template-columns:1fr; }
+  .footer-grid{ grid-template-columns:1fr; gap:40px; }
+  .newsletter-form{ flex-direction:column; }
+  .newsletter-form .btn{ width:100%; }
+  .hero-media__scrim-title{ left:18px; right:18px; bottom:18px; }
+  .section{ padding:60px 0; }
+}
+@media (max-width: 400px){
+  .brand__line{ font-size:21px; }
+}
+@media (prefers-reduced-motion: reduce){
+  html{ scroll-behavior:auto; }
+  *,*::before,*::after{ transition:none !important; }
+}
+</style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <div class="frame">
+<header class="site-header">
+    <a class="brand" href="/" aria-label="GTA 6 Chapter 2 — home">
+      <span class="brand__line">GTA 6 <span class="brand__chapter">Chapter 2</span></span>
+      <span class="brand__sub">Paradise Lost</span>
+    </a>
+
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Toggle navigation">
+      <span aria-hidden="true"></span>
+    </button>
+
+    <nav class="main-nav" id="main-nav" aria-label="Main navigation">
+      <a href="/missions/">Missions</a>
+      <a href="/characters/">Characters</a>
+    </nav>
+  </header>
+    <main id="main">
+    <section class="hero" aria-label="Introduction">
+      <div class="hero-body">
+        <p class="eyebrow">Paradise Lost &middot; Walkthrough</p>
+        <h1>GTA 6 <span class="accent">Chapter 2</span> Walkthrough: Paradise Lost</h1>
+        <p class="lede">Step-by-step help for the missions of Chapter 2, Paradise Lost &mdash; spoiler-tagged throughout, so story detail is marked before it appears. For the spoiler-free list of every mission in order, see the <a href="/missions/">missions page</a>.</p>
+      </div>
+    </section>
+
+    <!-- ================= SPOILER NOTE ================= -->
+    <section class="section" id="spoiler-note" aria-label="Spoiler Note">
+      <div class="narrow">
+        <h2>Spoiler Note</h2>
+        <p>Everything from here on is spoiler-tagged in spirit: mission sections name objectives and story beats as guides report them. If you want names only and no story detail, use the spoiler-free <a href="/missions/">missions list</a> instead, and come back here when you want step-by-step help.</p>
+      </div>
+    </section>
+    <!-- ================= HOW TO START CHAPTER 2 ================= -->
+    <section class="section" id="how-to-start" aria-label="How to Start Chapter 2">
+      <div class="narrow">
+        <h2>How to Start Chapter 2 &mdash; What Changes When Paradise Lost Starts</h2>
+        <p>Chapter 2, titled Paradise Lost, continues the story of Jason Duval and Lucia Caminos after the opening chapter, moving the action to Port Gellhorn. Guides describe the opening stretch as Lucia-led: you settle in at the Starlet Motel, and character switching is restricted early in the chapter before it is restored later &mdash; guides report it coming back around Breakfast Run (see <a href="#jason-playable">when Jason becomes playable again</a>).</p>
+        <p>Who you play, and where you meet the chapter&rsquo;s key figures, is covered on the <a href="/characters/">characters page</a>. Places, including the Starlet Motel itself, are covered on the <a href="/locations/">locations page</a>.</p>
+      </div>
+    </section>
+    <!-- ================= CHAPTER 2 OVERVIEW ================= -->
+    <section class="section" id="overview" aria-label="Chapter 2 Overview">
+      <div class="narrow">
+        <h2>Chapter 2 Overview</h2>
+        <p>Paradise Lost is the chapter where the story moves into Port Gellhorn: motel life, supply runs, and the jobs that fund the move to Vice City. The full overview lives on the <a href="/">homepage</a> &mdash; this page sticks to walking you through the missions themselves. The Chapter 2 map and every area the chapter visits are on the <a href="/locations/">locations page</a>.</p>
+      </div>
+    </section>
+    <!-- ================= MISSION 1 ================= -->
+    <section class="section" id="whats-in-the-bag" aria-label="Mission 1: What&rsquo;s In the Bag?">
+      <div class="narrow">
+        <h2>Mission 1: What&rsquo;s In the Bag?</h2>
+        <p>Guides number What&rsquo;s In the Bag? first in the Chapter 2 order &mdash; SixthStar lists it as mission 1 of its 13-mission walkthrough, and at least one guide devotes a dedicated walkthrough to this mission alone. It is the chapter&rsquo;s opening mission: the settling-in stretch at the Starlet Motel that opens the motel, ambulance, and supply-run phase of the chapter.</p>
+        <p>Expect the opening to be about getting established rather than a big set piece: guides frame this part of the chapter around settling in at the motel, checking on Jason, and the first supply runs. Small tasks that appear on the Story list around this point &mdash; checking on Jason, the overnight charges, buying supplies &mdash; are covered under <a href="#small-tasks">small tasks on the Story list</a>. Because this is the first mission, it also sets up the motel routine &mdash; using the motel between outings &mdash; that guides recommend throughout the chapter (see <a href="#difficult-objectives">difficult objectives and progression checkpoints</a>).</p>
+        <p>From here the mission order continues with <a href="#ambulance-chaser">Ambulance Chaser</a>. If you only want the order and the names, the <a href="/missions/">missions list</a> has the full sequence spoiler-free.</p>
+      </div>
+    </section>
+    <!-- ================= PARADISE LOST MISSION WALKTHROUGHS ================= -->
+    <section class="section" id="mission-walkthroughs" aria-label="Paradise Lost Mission Walkthroughs">
+      <div class="narrow">
+        <h2 class="boxed">Paradise Lost Mission Walkthroughs</h2>
+        <p>Missions below follow the order guides report them, numbered as in SixthStar&rsquo;s 13-mission walkthrough &mdash; one guide&rsquo;s claim, not a settled count. Other guides number the chapter differently, and some count optional missions and small tasks separately; the <a href="/missions/">missions list</a> lays out the disagreement. Mission 1, What&rsquo;s In the Bag?, has its own section <a href="#whats-in-the-bag">above</a>; the finale, Checking Out, has its own section <a href="#checking-out">below</a>. Sections below are spoiler-tagged.</p>
+        <h3 id="ambulance-chaser">2. Ambulance Chaser</h3>
+        <p>Part of the opening motel, ambulance, and supply-run phase. Guides gloss this mission as moving the ambulance, and it sits in the early settling-in stretch alongside Just Moved In and the first motel tasks.</p>
+        <h3 id="just-moved-in">3. Just Moved In</h3>
+        <p>Guides gloss this one as buying supplies &mdash; part of getting established at the Starlet Motel. It belongs to the same early phase as Ambulance Chaser: settle in, check on Jason, and get the motel routine going before the chapter opens up.</p>
+        <h3 id="girls-trip">4. Girls&rsquo; Trip</h3>
+        <p>Guides frame this mission around finding Vicki and tracking down Dunk. It is the mission that introduces the Vicki thread that runs through the middle of the chapter, including Afternoon Delight later on.</p>
+        <h3 id="moses">5. Moses</h3>
+        <p>Guides describe this stretch around Moses, the motel bill, and Dunk&rsquo;s calls, with the mission itself glossed as taking a vehicle to Moses. Money angles connected to Moses &mdash; selling cars and the savings goal &mdash; are covered on the <a href="/rewards/">rewards page</a>, not here.</p>
+        <h3 id="daily-driver">6. Daily Driver</h3>
+        <p>Guides gloss this mission as stealing the Crawler for Moses. Guides group Daily Driver with Slam Dunk as a pair to complete together before moving on to Breakfast Run.</p>
+        <h3 id="slam-dunk">7. Slam Dunk</h3>
+        <p>Guides frame Slam Dunk around getting Jason&rsquo;s painkillers. It pairs with Daily Driver in the guides&rsquo; phase groupings, and the painkiller thread connects to the Painkiller Supplier small task (see <a href="#small-tasks">small tasks</a>).</p>
+        <h3 id="breakfast-run">8. Breakfast Run</h3>
+        <p>Guides gloss Breakfast Run as checking on Jason, and they report it as the point where character switching is restored &mdash; reaching it gets both characters back (see <a href="#jason-playable">when Jason becomes playable again</a>). Guides group Breakfast Run with Coffee Break as the pair that restores the full duo.</p>
+        <h3 id="coffee-break">9. Coffee Break</h3>
+        <p>Guides gloss Coffee Break as buying Lucia a coffee, and frame it as preparation for the later jobs &mdash; the breather before the chapter&rsquo;s final stretch. Port Gellhorn side jobs open up after Coffee Break; the side-job names are listed under <a href="#small-tasks">small tasks</a>, and the full side content lives on the <a href="/side-missions/">side missions page</a>.</p>
+        <h3 id="afternoon-delight">10. Afternoon Delight</h3>
+        <p>Guides gloss Afternoon Delight as robbing Vicki&rsquo;s boss, and note an approach choice in this mission &mdash; guides use the heading &ldquo;choose your approach in Afternoon Delight.&rdquo; The choice itself is recorded under <a href="#important-choices">important choices</a>; no single approach is presented here as correct, since guides do not agree on one. Afternoon Delight is the last mission before the finale.</p>
+        <h3 id="thrillbillies">11. Thrillbillies (Optional)</h3>
+        <p>An optional mission on the Story list, tied to Billy&rsquo;s chain. Step-by-step help for the mission itself belongs here; the full Billy chain, and how it connects to the other Strangers &amp; Freaks chains, lives on the <a href="/side-missions/">side missions page</a>. Guides disagree on whether optional missions like this one should be counted in the chapter&rsquo;s mission total (see the <a href="/missions/">missions list</a> count section).</p>
+        <h3 id="twist-wrist-smash-grab">12. Twist Wrist, Smash, Grab (Optional)</h3>
+        <p>An optional mission on the Story list, also tied to Billy&rsquo;s chain. As with Thrillbillies, the mission walkthrough belongs here and the full chain belongs on the <a href="/side-missions/">side missions page</a>. Finish optional missions before the finale if you want them done &mdash; see <a href="#checking-out">before Checking Out</a>.</p>
+      </div>
+    </section>
+    <!-- ================= CHECKING OUT / POINT OF NO RETURN ================= -->
+    <section class="section" id="checking-out" aria-label="Chapter 2 Finale: Checking Out">
+      <div class="narrow">
+        <h2>Chapter 2 Finale: Checking Out &mdash; Point of No Return, What to Do Before Checking Out</h2>
+        <p>Checking Out is the chapter&rsquo;s final mission: leaving the Starlet Motel for Vice City. Guides describe it as the chapter&rsquo;s point of no return &mdash; the moment after which unfinished Chapter 2 business is harder or impossible to complete. What the finale means for the story is covered on the <a href="/ending-explained/">ending explained page</a>; this section covers the procedure and the preparation.</p>
+        <h3>Before Checking Out: Checklist</h3>
+        <p>Guides agree on the shape of the checklist, even where they disagree on details. Before starting Checking Out, finish:</p>
+        <ul>
+          <li>The <strong>$15,000 Vice City savings requirement</strong> &mdash; guides report Checking Out needs $15,000 saved before it unlocks. The earning routes live on the <a href="/rewards/">rewards page</a>; only the requirement itself is stated here.</li>
+          <li>The <strong>two motel cards</strong> &mdash; guides list picking up the two motel cards first as a finale prerequisite.</li>
+          <li><strong>Missable missions and activities</strong> you want done &mdash; the full pre-finale checklist, including collectibles, lives on the <a href="/rewards/">rewards page</a>.</li>
+          <li><strong>Strangers &amp; Freaks chains</strong> you want to complete &mdash; Kyle, Billy, and Bret&rsquo;s chains live on the <a href="/side-missions/">side missions page</a>.</li>
+        </ul>
+        <h3>What the Finale Involves, as Guides Report It</h3>
+        <p>Guides describe the finale in the same broad beats: regroup with Lucia at the Starlet Motel, follow Jason on the motorcycle, jump from the motorcycle to Jason&rsquo;s car, and escape with Jason to unlock the next chapter. Step-level detail beyond those beats is reported differently from guide to guide, so none is asserted here as the one correct route. Guides also report a motorcycle-chase bug during this sequence and publish a fix for it; the fix itself is not reproduced here, since it is reported inconsistently.</p>
+        <h3>If the Checking Out Marker Is Missing</h3>
+        <p>Guides list this as a known stumbling point. The reported causes are unfinished prerequisites: the savings requirement not yet met, or earlier missions and motel tasks still open. Check the checklist above and the <a href="/missions/">missions list</a> before assuming the game is at fault.</p>
+        <h3>What Matters Before Chapter 3</h3>
+        <p>Finish the checklist, save if you want a pre-finale state to return to, and then start the finale. What carries into Chapter 3 &mdash; money, vehicles, and unlocks &mdash; is covered on the <a href="/rewards/">rewards page</a>, and how the chapter is set up to continue is covered under <a href="#after-chapter-2">after Chapter 2</a>.</p>
+      </div>
+    </section>
+    <!-- ================= SMALL TASKS ================= -->
+    <section class="section" id="small-tasks" aria-label="Small Tasks on the Story List">
+      <div class="narrow">
+        <h2>Small Tasks on the Story List</h2>
+        <p>Small tasks appear on the Story list alongside the missions, but guides keep them distinct from missions &mdash; and guides disagree on their names and order, so the entries below follow the names as listed on the <a href="/missions/">missions list</a>. Where the research gives only a name, the entry says so rather than inventing steps. The fuller motel side content &mdash; Scooter Bros, helping Wyman, and the other things to do around the motel &mdash; lives on the <a href="/side-missions/">side missions page</a>.</p>
+        <h3 id="take-care-of-jason">Take Care of Jason</h3>
+        <p>Guides describe checking on Jason at the motel &mdash; one guide glosses it &ldquo;Play Nurse.&rdquo; It belongs to the settling-in stretch at the start of the chapter.</p>
+        <h3 id="overnight-charges">Overnight Charges</h3>
+        <p>Guides gloss this as seeing Linda, the motel manager. It is part of the early motel routine, alongside the rent thread covered under Behind on Payments below.</p>
+        <h3 id="pick-up-a-gun">Pick Up a Gun</h3>
+        <p>An optional small task. Guides describe it as recovering your weapons; one guide lists it under the Girls&rsquo; Trip stretch of the chapter.</p>
+        <h3 id="new-look">New Look</h3>
+        <p>Guides pair New Look with How Do I Look? as a salon visit &mdash; part of the appearance thread that runs through the motel stretch.</p>
+        <h3 id="how-do-i-look">How Do I Look?</h3>
+        <p>Guides pair this with New Look as a thrift-store visit. No further detail is given in the research beyond the salon-and-thrift-store framing.</p>
+        <h3 id="painkiller-supplier">Painkiller Supplier</h3>
+        <p>Guides note Dunk will be in touch, and describe asking around the motel about painkillers. It connects to the Slam Dunk painkiller thread (see <a href="#slam-dunk">Slam Dunk</a>).</p>
+        <h3 id="behind-on-payments">Behind on Payments</h3>
+        <p>Guides describe this as Linda&rsquo;s rent: pay Linda and get your necklace back. The necklace also appears as a choice moment under <a href="#important-choices">important choices</a>; no outcome is asserted here.</p>
+        <h3 id="prepare-for-vice-city">Prepare for Vice City</h3>
+        <p>Guides list a preparatory step under this name shortly before the finale. The research gives no further detail for it beyond the name, so none is invented here &mdash; treat it as a final-preparations marker and check the <a href="#checking-out">Checking Out checklist</a>.</p>
+        <h3 id="veteran-hunted">Veteran Hunted</h3>
+        <p>Guides gloss this as meeting Bret. Bret&rsquo;s full chain lives on the <a href="/side-missions/">side missions page</a>; this entry records only the meeting itself.</p>
+        <h3 id="hit-avery-pawn">Hit Avery Pawn</h3>
+        <p>Guides list this as one of the Port Gellhorn side jobs that open up after Coffee Break. No step detail is given in the research, so none is invented here.</p>
+        <h3 id="hit-kingpin-bowling">Hit Kingpin Bowling</h3>
+        <p>Guides list this alongside Hit Avery Pawn as a Port Gellhorn side job after Coffee Break. No step detail is given in the research, so none is invented here.</p>
+        <h3 id="impounded-vehicle">Impounded Vehicle</h3>
+        <p>Guides list this with the other Port Gellhorn side jobs after Coffee Break. No step detail is given in the research, so none is invented here.</p>
+      </div>
+    </section>
+    <!-- ================= JASON PLAYABLE AGAIN ================= -->
+    <section class="section" id="jason-playable" aria-label="When Does Jason Become Playable Again in Chapter 2?">
+      <div class="narrow">
+        <h2>When Does Jason Become Playable Again in Chapter 2?</h2>
+        <p>Guides report the early chapter as Lucia-led, with character switching restricted until it is restored around Breakfast Run &mdash; the mission guides gloss as checking on Jason, grouped with Coffee Break as the pair that gets both characters back. That is the guides&rsquo; reported timing; no more precise trigger is stated in the research. Who Jason and Lucia are, and where you meet them, is covered on the <a href="/characters/">characters page</a>.</p>
+      </div>
+    </section>
+    <!-- ================= DIFFICULT OBJECTIVES ================= -->
+    <section class="section" id="difficult-objectives" aria-label="Difficult Objectives and Progression Checkpoints">
+      <div class="narrow">
+        <h2>Difficult Objectives and Progression Checkpoints</h2>
+        <p>Guides flag three recurring stumbling points in Chapter 2. Each is approach-level guidance only &mdash; no button prompts or step sequences are asserted, since guides do not agree on them.</p>
+        <h3>Pay Moses From the Right Account</h3>
+        <p>Guides flag paying Moses from the right account as a progression checkpoint: getting the payment wrong is reported as a reason progress stalls. The money detail itself lives on the <a href="/rewards/">rewards page</a>.</p>
+        <h3>Earn Money Without Attracting Avoidable Trouble</h3>
+        <p>Guides advise earning the Vice City savings without attracting avoidable trouble along the way. The earning routes are covered on the <a href="/rewards/">rewards page</a>; the point here is pacing &mdash; build the savings before the finale rather than rushing it.</p>
+        <h3>Use the Motel Between Outings</h3>
+        <p>Guides recommend returning to the Starlet Motel between outings &mdash; the motel is the chapter&rsquo;s hub, and the small tasks and rent thread run through it. The motel as a place is covered on the <a href="/locations/">locations page</a>.</p>
+      </div>
+    </section>
+    <!-- ================= STRANGERS & FREAKS ================= -->
+    <section class="section" id="strangers-freaks" aria-label="All Chapter 2 Strangers &amp; Freaks Missions">
+      <div class="narrow">
+        <h2>All Chapter 2 Strangers &amp; Freaks Missions</h2>
+        <p>Strangers &amp; Freaks chains belong to the <a href="/side-missions/">side missions page</a> &mdash; this section records only that the chains exist and who starts them, so the walkthrough does not duplicate them:</p>
+        <ul>
+          <li><strong>Kyle&rsquo;s missions</strong> &mdash; full chain on the <a href="/side-missions/">side missions page</a>.</li>
+          <li><strong>Billy&rsquo;s missions</strong> &mdash; full chain on the <a href="/side-missions/">side missions page</a>; Billy&rsquo;s optional Story-list missions are walked through <a href="#thrillbillies">above</a>.</li>
+          <li><strong>Bret&rsquo;s missions</strong> &mdash; full chain on the <a href="/side-missions/">side missions page</a>; the first meeting is recorded under <a href="#veteran-hunted">Veteran Hunted</a>.</li>
+        </ul>
+      </div>
+    </section>
+    <!-- ================= IMPORTANT CHOICES ================= -->
+    <section class="section" id="important-choices" aria-label="All Important Choices in GTA 6 Chapter 2">
+      <div class="narrow">
+        <h2>All Important Choices in GTA 6 Chapter 2</h2>
+        <p>Guides list four choice moments in Chapter 2. This page records the moments only &mdash; it does not assert outcomes or recommend one option, because guides report the consequences differently and no single account is settled.</p>
+        <h3>Should You Give Linda the Necklace?</h3>
+        <p>Guides list giving Linda the necklace as a choice moment, connected to the motel rent thread. No outcome is asserted here.</p>
+        <h3>Should Lucia Take Drugs With Vicki?</h3>
+        <p>Guides list this as a choice moment in the Vicki thread. No outcome is asserted here.</p>
+        <h3>Should You Pay $5,000 for Kyle&rsquo;s Chemicals?</h3>
+        <p>Guides list paying $5,000 for Kyle&rsquo;s chemicals as a choice moment in Kyle&rsquo;s chain. The chain itself lives on the <a href="/side-missions/">side missions page</a>; no outcome is asserted here.</p>
+        <h3>Should Jason Dance at Delights Cabaret?</h3>
+        <p>Guides list this as a choice moment. No outcome is asserted here.</p>
+      </div>
+    </section>
+    <!-- ================= MONEY POINTER ================= -->
+    <section class="section" id="money" aria-label="How to Make Money in Chapter 2">
+      <div class="narrow">
+        <h2>How to Make Money in Chapter 2 &mdash; How to Save $15,000 for Vice City in GTA 6</h2>
+        <p>The one walkthrough fact that matters: guides report Checking Out needs <strong>$15,000 saved</strong> before it unlocks. Everything else about money in Chapter 2 &mdash; earning routes, selling cars, hunting, and whether the savings must sit in BuckMe &mdash; lives on the <a href="/rewards/">rewards page</a>, which owns the $15,000 goal. See also the <a href="#checking-out">Checking Out checklist</a>.</p>
+      </div>
+    </section>
+    <!-- ================= AFTER CHAPTER 2 ================= -->
+    <section class="section" id="after-chapter-2" aria-label="After Chapter 2">
+      <div class="narrow">
+        <h2>After Chapter 2 &mdash; How to Start Chapter 3 in GTA 6</h2>
+        <p>Finishing Checking Out leaves the Starlet Motel for Vice City and opens the next chapter. What unlocks next, and what carries over, is covered on the <a href="/rewards/">rewards page</a>; what the finale means for the story is covered on the <a href="/ending-explained/">ending explained page</a>. Chapter 3 itself is out of scope for this site, which covers Chapter 2 only.</p>
+      </div>
+    </section>
+    <!-- ================= FAQS ================= -->
+    <section class="section" id="faqs" aria-label="Frequently Asked Questions">
+      <div class="narrow">
+        <h2>Frequently Asked Questions (FAQ)</h2>
+        <div class="faq-item">
+          <h3>Can you replay missions in GTA 6?</h3>
+          <p>Guides list this as an open question, and the research gives no settled answer &mdash; it is recorded here as unresolved rather than answered either way.</p>
+        </div>
+        <div class="faq-item">
+          <h3>How to find the next story mission</h3>
+          <p>Guides point to the Story list and the motel progression: the next mission appears on the Story list as the chapter advances, and the motel routine &mdash; checking on Jason, settling the rent thread &mdash; is how the early chapter moves forward. If the list looks empty, check the <a href="#checking-out">Checking Out prerequisites</a> and the <a href="/missions/">missions list</a> for where you are in the order.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Why has Checking Out not unlocked?</h3>
+          <p>Guides report two usual causes: the $15,000 savings requirement is not yet met, or earlier missions and motel tasks are still open. Work through the <a href="#checking-out">Before Checking Out checklist</a> first.</p>
+        </div>
+        <div class="faq-item">
+          <h3>When can I switch between Jason and Lucia?</h3>
+          <p>Guides report character switching is restricted early in the chapter and restored around Breakfast Run. See <a href="#jason-playable">when Jason becomes playable again</a>.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Does the $15,000 have to be in BuckMe?</h3>
+          <p>That is a money question, and money detail belongs to the <a href="/rewards/">rewards page</a> &mdash; see the $15,000 goal section there.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Can I go back to Key Lento during Chapter 2?</h3>
+          <p>Guides list this as a question, and the research gives no settled answer &mdash; it is recorded here as unresolved rather than answered either way.</p>
+        </div>
+      </div>
+    </section>
+    <!-- ================= RELATED GUIDES ================= -->
+    <section class="section" id="related-guides" aria-label="Related Guides">
+      <div class="narrow">
+        <h2>Related Guides</h2>
+        <p>Topics that belong to other pages appear here only as pointers:</p>
+        <ul>
+          <li>The spoiler-free list of every mission in order, with main vs optional marking &mdash; <a href="/missions/">missions page</a>.</li>
+          <li>Strangers &amp; Freaks quest chains, optional missions and activities &mdash; <a href="/side-missions/">side missions page</a>.</li>
+          <li>Rewards, unlockables, unique weapons and key valuables, the $15,000 Vice City goal and the missables checklist &mdash; <a href="/rewards/">rewards page</a>.</li>
+          <li>Characters and where you meet them &mdash; <a href="/characters/">characters page</a>.</li>
+          <li>Places, the Starlet Motel and the Chapter 2 map &mdash; <a href="/locations/">locations page</a>.</li>
+          <li>What the Chapter 2 story means and how it ends &mdash; <a href="/ending-explained/">ending explained page</a>.</li>
+          <li>The Chapter 2 overview &mdash; <a href="/">homepage</a>.</li>
+        </ul>
+      </div>
+    </section>
+    </main>
+<footer class="site-footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/" aria-label="GTA 6 Chapter 2 — home">
+          <span class="brand__line">GTA 6 <span class="brand__chapter">Chapter 2</span></span>
+          <span class="brand__sub">Paradise Lost</span>
+        </a>
+        <p>Chapter 2 is an important part of the main story in Grand Theft Auto VI, continuing the journey of Jason Duval and Lucia Caminos across the fictional state of Leonida.</p>
+        <div class="social-row" aria-label="Social links placeholders">
+          <a class="social-btn" href="#placeholder" aria-label="Social link placeholder 1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14 0 18M12 3c-3 3.5-3 14 0 18"/></svg></a>
+          <a class="social-btn" href="#placeholder" aria-label="Social link placeholder 2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 8l9 6 9-6"/></svg></a>
+          <a class="social-btn" href="#placeholder" aria-label="Social link placeholder 3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></a>
+          <a class="social-btn" href="#placeholder" aria-label="Social link placeholder 4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg></a>
+          <a class="social-btn" href="#placeholder" aria-label="Social link placeholder 5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 5h16v11H8l-4 4z"/></svg></a>
+          <a class="social-btn" href="#placeholder" aria-label="Social link placeholder 6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg></a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h3>Guides</h3>
+        <ul class="footer-links">
+          <li><a href="/missions/">GTA 6 Chapter 2 All Missions</a></li>
+          <li><a href="/walkthrough/">Walkthrough</a></li>
+          <li><a href="/characters/">Characters</a></li>
+          <li><a href="/locations/">Locations</a></li>
+          <li><a href="/side-missions/">Side Missions</a></li>
+          <li><a href="/rewards/">Rewards &amp; Unlockables</a></li>
+          <li><a href="/ending-explained/">Ending Explained</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col footer-col--news">
+        <h3>Newsletter</h3>
+        <p>Placeholder newsletter copy for the footer column.</p>
+        <form class="newsletter-form" action="#" method="get" style="margin-top:18px;">
+          <input id="footer-email" name="email" type="email" placeholder="Email address placeholder" autocomplete="email" aria-label="Email address">
+          <button class="btn" type="submit">Sign up</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="footer-legal">
+      <nav aria-label="Legal links placeholders">
+        <a href="#placeholder">Legal link</a><span aria-hidden="true">&middot;</span>
+        <a href="#placeholder">Legal link</a><span aria-hidden="true">&middot;</span>
+        <a href="#placeholder">Legal link</a><span aria-hidden="true">&middot;</span>
+        <a href="#placeholder">Legal link</a>
+      </nav>
+      <p>&copy; <span id="year">2026</span> GTA 6 Chapter 2.</p>
+    </div>
+  </footer>
+  </div>
+
+<script>
+(function () {
+  /* Mobile navigation: toggle, Escape to close, close on link tap. */
+  var toggle = document.querySelector(".nav-toggle");
+  var nav = document.getElementById("main-nav");
+  if (toggle && nav) {
+  function setOpen(open) {
+    nav.classList.toggle("is-open", open);
+    toggle.setAttribute("aria-expanded", open ? "true" : "false");
+  }
+  toggle.addEventListener("click", function () {
+    setOpen(!nav.classList.contains("is-open"));
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") { setOpen(false); toggle.focus(); }
+  });
+  nav.addEventListener("click", function (e) {
+    if (e.target.closest("a")) setOpen(false);
+  });
+  }
+
+  /* Placeholder forms: no submission yet (Phase 2 will wire these up). */
+  document.querySelectorAll(".newsletter-form").forEach(function (form) {
+    form.addEventListener("submit", function (e) { e.preventDefault(); });
+  });
+
+  /* Footer year. */
+  var year = document.getElementById("year");
+  if (year) year.textContent = new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
