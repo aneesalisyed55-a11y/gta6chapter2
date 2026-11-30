@@ -5,8 +5,6 @@
       <stop offset="1" stop-color="#ff2e88"/>
     </linearGradient>
   </defs>
-  <rect width="64" height="64" rx="14" fill="#060612"/>
-  <rect width="64" height="64" rx="14" fill="url(#g)" opacity="0.55"/>
-  <text x="32" y="33" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#ffffff" textLength="52" lengthAdjust="spacingAndGlyphs">GTA 6</text>
-  <text x="32" y="50" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="700" letter-spacing="1" fill="#a5f3fc" textLength="46" lengthAdjust="spacingAndGlyphs">CHAPTER 2</text>
+  <rect width="64" height="64" rx="14" fill="#000000"/>
+  <text x="32" y="49" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="46" font-weight="700" fill="url(#g)">G</text>
 </svg>
