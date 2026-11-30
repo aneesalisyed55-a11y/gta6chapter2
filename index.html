@@ -276,13 +276,18 @@ button,input{ font:inherit; }
   letter-spacing:.01em;
   margin-bottom:28px;
 }
+#what-is{ position:relative; isolation:isolate; }
+#what-is::before{ content:""; position:absolute; top:0; bottom:0; left:50%; width:100vw; transform:translateX(-50%); z-index:0; background:linear-gradient(135deg, rgba(124,58,237,.38) 0%, rgba(233,30,140,.30) 48%, rgba(34,211,238,.18) 100%); }
+#what-is::after{ content:""; position:absolute; top:0; bottom:0; left:50%; width:100vw; transform:translateX(-50%); z-index:0; background:linear-gradient(180deg, rgba(6,6,18,.72) 0%, rgba(6,6,18,.55) 45%, rgba(6,6,18,.80) 100%); }
+#what-is .narrow{ position:relative; z-index:1; }
+#what-is h2.boxed{ display:block; width:fit-content; margin-left:auto; margin-right:auto; text-align:center; }
 .section h2.boxed{
   display:inline-block;
-  font-size:clamp(24px, 3vw, 30px);
-  border:2px solid #fff;
+  font-size:clamp(30px, 4vw, 40px);
+  border:2px solid var(--purple);
   border-radius:7px;
   padding:12px 20px;
-  background:transparent;
+  background:var(--surface);
 }
 .lede{
   font-size:19px;
@@ -526,6 +531,15 @@ button,input{ font:inherit; }
   border-radius:50%;
   background:var(--gradient);
 }
+.h-strip{display:flex;gap:14px;overflow-x:auto;padding:6px 2px 14px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+.h-strip a{flex:0 0 220px;scroll-snap-align:start;background:var(--surface);border:1px solid var(--border-card);border-radius:14px;padding:16px 18px;text-decoration:none;color:var(--text)}
+.h-strip a:hover,.h-strip a:focus-visible{border-color:var(--purple)}
+.h-strip .strip-no{display:block;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.h-strip .strip-name{display:block;font-size:18px;line-height:1.35;color:var(--text)}
+.h-strip .strip-type{display:block;font-size:14px;color:var(--muted);margin-top:8px}
+.h-strip .strip-detail{display:block;font-size:14px;line-height:1.45;color:var(--muted);margin-top:6px}
+.h-strip .strip-img{display:block;width:100%;height:120px;object-fit:cover;border-radius:10px;margin-bottom:10px}
+
 .faq-item{
   padding:30px 0;
   border-top:1px solid var(--border);
@@ -627,6 +641,25 @@ button,input{ font:inherit; }
 .footer-legal nav span{ margin:0 10px; color:var(--text-muted); }
 .footer-legal p + p{ margin-top:8px; }
 
+/* ---------- Preview only: #different alignment + card picture headers (dark, no white) ---------- */
+#different .narrow{margin-left:0;margin-right:0;max-width:860px;text-align:left;}
+#different .info-grid{max-width:860px;}
+/* Below-fold only: one left edge + one width, Blossom-pattern rhythm. Hero untouched. */
+.section .narrow{max-width:860px;margin-left:0;margin-right:0;text-align:left;}
+.section .info-grid{max-width:860px;margin-left:0;margin-right:0;align-items:stretch;}
+.info-card{height:100%;}
+.faq-item{background:var(--surface);border:1px solid var(--border-card);border-radius:var(--radius-md);padding:24px 28px;margin-bottom:16px;}
+.faq-item:first-child{padding-top:24px;}
+.faq-item h3{margin-bottom:10px;}
+.info-card{padding:0;overflow:hidden;}
+.info-card__media{height:140px;border-bottom:1px solid var(--border-card);}
+.info-card__media--1{background:linear-gradient(135deg,#1a1a38 0%,#2a1550 55%,#3a1040 100%);}
+.info-card__media--2{background:linear-gradient(135deg,#0d2b3a 0%,#12294a 55%,#1a1a38 100%);}
+.info-card__media--3{background:linear-gradient(135deg,#33102e 0%,#461a3a 55%,#1a1a38 100%);}
+.info-card__media--4{background:linear-gradient(135deg,#241031 0%,#1a1a38 55%,#0d2b3a 100%);}
+.info-card__body{padding:28px;}
+
+#faq h2.boxed{display:table;margin-left:auto;margin-right:auto;text-align:center;}
 /* ---------- Responsive ---------- */
 @media (max-width: 1080px){
   .card-grid{ grid-template-columns:repeat(2, 1fr); }
@@ -727,7 +760,7 @@ button,input{ font:inherit; }
     <!-- ================= WHAT IS ================= -->
     <section class="section" id="what-is" aria-label="What is GTA 6 Chapter 2">
       <div class="narrow">
-        <h2>What Is GTA 6 Chapter 2?</h2>
+        <h2 class="boxed">What Is GTA 6 Chapter 2?</h2>
         <p>Chapter 2, titled <strong>Paradise Lost</strong>, is the second major chapter in Grand Theft Auto VI&rsquo;s single-player story. It follows the opening chapter, Just Like Paradise, and carries on the connected storyline of Jason and Lucia.</p>
         <p>Their lives enter a new stage here, with Port Gellhorn as an important setting. Instead of repeating the events of the opening, Paradise Lost develops the relationship between the two protagonists and puts new situations in their path that shape the journey.</p>
         <p>Within the wider game, the chapter ties narrative development to exploration, character interactions, and criminal activities. New environments and situations open up as the story gradually unfolds.</p>
@@ -738,7 +771,10 @@ button,input{ font:inherit; }
     <!-- ================= GTA 6 CHAPTER 2 OVERVIEW: PARADISE LOST ================= -->
     <section class="section" id="overview" aria-label="GTA 6 Chapter 2 Overview: Paradise Lost">
       <div class="narrow">
-        <h2>GTA 6 Chapter 2 Overview: Paradise Lost</h2>
+        <h2 class="boxed">GTA 6 Chapter 2 Overview: Paradise Lost</h2>
+        <figure class="section-media">
+          <img src="assets/homepage-overview.webp" alt="Roadside motel with a pool, palm trees and a blank neon sign at sunset" width="1186" height="656" loading="lazy" decoding="async">
+        </figure>
         <h3>Where Does Chapter 2 Take Place? Port Gellhorn Explained</h3>
         <p>Chapter 2 takes place in and around <a href="/locations/#map">GTA 6 Chapter 2 Port Gellhorn</a>, a run-down coastal town in Leonida where Jason and Lucia hide out. This faded resort town of motels, strip malls and back roads is the chapter&rsquo;s hub, reaching outward from the <a href="/locations/#starlet-motel">Starlet Motel</a>.</p>
         <h3>Setting and Atmosphere</h3>
@@ -751,9 +787,9 @@ button,input{ font:inherit; }
     <!-- ================= STORY FIT ================= -->
     <section class="section" id="story" aria-label="Where Chapter 2 fits into the GTA 6 story">
       <div class="narrow">
-        <h2>Where Chapter 2 Fits Into the GTA 6 Story</h2>
+        <h2 class="boxed">Where Chapter 2 Fits Into the GTA 6 Story</h2>
         <figure class="section-media">
-          <img src="assets/media-generation-homepage-port-gellhorn-0-5a2568aa-2c01-429b-bc09-7214ddd85348.webp" alt="Weathered roadside motel with a neon sign, pool and palm trees at dusk" width="1920" height="1280" loading="lazy" decoding="async">
+          <img src="assets/story-fit-paradise-lost.webp" alt="Starlet Motel with a pool at a perfect sunset, road leading to a distant city skyline" width="1920" height="1280" loading="lazy" decoding="async">
         </figure>
         <p>Grand Theft Auto VI follows Jason Duval and Lucia Caminos through a criminal world shaped by money, trust, relationships, and dangerous opportunities.</p>
         <p>The opening chapter lays the foundations of their circumstances and introduces important parts of their individual lives. Chapter 2 builds on that groundwork, moving the narrative to a different setting and developing the situation around both protagonists.</p>
@@ -769,29 +805,18 @@ button,input{ font:inherit; }
     <section class="section" id="different" aria-label="What makes GTA 6 Chapter 2 different">
       <h2 class="boxed">What Makes GTA 6 Chapter 2 Different?</h2>
       <div class="narrow" style="margin-top:28px;">
-        <figure class="section-media">
-          <img src="assets/media-generation-homepage-getaway-0-f2efc583-831f-44a2-8d1f-0d2f7bce752c.webp" alt="Classic muscle car speeding along a coastal highway at dusk" width="1920" height="1280" loading="lazy" decoding="async">
-        </figure>
         <p>A change in atmosphere and narrative direction is one of the defining features of Chapter 2. It puts greater emphasis on the evolving circumstances of Jason and Lucia while introducing a different part of Leonida.</p>
         <p>Several elements distinguish this chapter:</p>
       </div>
       <div class="info-grid" style="margin-top:28px;">
-        <article class="info-card">
-          <h3>1. A different narrative environment</h3>
-          <p>Port Gellhorn gives the story a different backdrop. The town&rsquo;s surroundings, local atmosphere, and activities create an experience distinct from the earlier sections of the game.</p>
-        </article>
-        <article class="info-card">
-          <h3>2. Character development</h3>
-          <p>Jason and Lucia&rsquo;s relationship continues to evolve, and their individual circumstances and interactions help steer the narrative.</p>
-        </article>
-        <article class="info-card">
-          <h3>3. Connected gameplay and storytelling</h3>
-          <p>Story events sit alongside exploration and activities, so your progress feels connected to the wider game world.</p>
-        </article>
-        <article class="info-card">
-          <h3>4. A changing gameplay experience</h3>
-          <p>Moving through the chapter brings additional gameplay opportunities and mechanics that feed into your overall progression through Grand Theft Auto VI.</p>
-        </article>
+        <article class="info-card"><div class="info-card__media info-card__media--1"><img src="assets/different-01-narrative-environment.webp" alt="Port Gellhorn town at dusk, motel and palm trees" width="1920" height="1280" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;display:block"></div><div class="info-card__body"><h3>1. A different narrative environment</h3>
+          <p>Port Gellhorn gives the story a different backdrop. The town&rsquo;s surroundings, local atmosphere, and activities create an experience distinct from the earlier sections of the game.</p></div></article>
+        <article class="info-card"><div class="info-card__media info-card__media--2"><img src="assets/different-02-character-development.webp" alt="Two empty chairs and cups on a balcony overlooking a coastal town at dusk" width="1920" height="1280" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;display:block"></div><div class="info-card__body"><h3>2. Character development</h3>
+          <p>Jason and Lucia&rsquo;s relationship continues to evolve, and their individual circumstances and interactions help steer the narrative.</p></div></article>
+        <article class="info-card"><div class="info-card__media info-card__media--3"><img src="assets/different-03-connected-gameplay.webp" alt="Winding coastal road through a town at dusk" width="1920" height="1280" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;display:block"></div><div class="info-card__body"><h3>3. Connected gameplay and storytelling</h3>
+          <p>Story events sit alongside exploration and activities, so your progress feels connected to the wider game world.</p></div></article>
+        <article class="info-card"><div class="info-card__media info-card__media--4"><img src="assets/different-04-changing-gameplay.webp" alt="Green sports car in a garage yard at dusk, with a motorcycle and tools" width="1920" height="1280" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;display:block"></div><div class="info-card__body"><h3>4. A changing gameplay experience</h3>
+          <p>Moving through the chapter brings additional gameplay opportunities and mechanics that feed into your overall progression through Grand Theft Auto VI.</p></div></article>
       </div>
       <div class="narrow" style="margin-top:28px;">
         <p>Together, these elements make Chapter 2 an important stage in the development of the game's central storyline.</p>
@@ -801,7 +826,7 @@ button,input{ font:inherit; }
     <!-- ================= PROGRESSION ================= -->
     <section class="section" id="progression" aria-label="How Chapter 2 progresses">
       <div class="narrow">
-        <h2>How Chapter 2 Progresses</h2>
+        <h2 class="boxed">How Chapter 2 Progresses</h2>
         <figure class="section-media">
           <img src="assets/media-generation-homepage-vice-city-0-8a5d59b2-110c-429d-aa97-e0ac3eb9c7e8.webp" alt="Neon-lit coastal city skyline at night, seen across the water" width="1920" height="1280" loading="lazy" decoding="async">
         </figure>
@@ -816,7 +841,10 @@ button,input{ font:inherit; }
 
     <!-- ================= BEFORE PROGRESSING ================= -->
     <section class="section" id="before-progressing" aria-label="What players should know before progressing">
-      <h2>What Should Players Know Before Progressing?</h2>
+      <h2 class="boxed">What Should Players Know Before Progressing?</h2>
+        <figure class="section-media">
+          <img src="assets/homepage-before-progressing.webp" alt="Fork in a wet coastal road at sunset, with palm trees and a distant city skyline" width="1185" height="669" loading="lazy" decoding="async">
+        </figure>
       <div class="narrow" style="margin-bottom:28px;">
         <p>A few general points are worth knowing before you go further, so you can enjoy the chapter and avoid missing important information.</p>
       </div>
@@ -841,8 +869,10 @@ button,input{ font:inherit; }
           <h3>Explore the available guides</h3>
           <h4>Missions List</h4>
           <p>Chapter 2 continues the story of Jason and Lucia with new missions across Leonida. For the full breakdown, see our <a href="/missions/"><strong>gta 6 chapter 2 all missions</strong></a> page, which lists every objective with protagonist and location details.</p>
+      <div class="h-strip" aria-label="Chapter 2 mission list"><a href="/walkthrough/#whats-in-the-bag"><img class="strip-img" src="assets/mission-01-whats-in-the-bag.webp" alt="mission 01 whats in the bag" width="1185" height="660" loading="lazy" decoding="async"><span class="strip-no">Mission 1</span><span class="strip-name">What’s in the Bag?</span><span class="strip-type">main mission</span><span class="strip-detail">Opening mission at the Starlet Motel.</span></a><a href="/walkthrough/#ambulance-chaser"><img class="strip-img" src="assets/mission-02-ambulance-chaser.webp" alt="mission 02 ambulance chaser" width="1185" height="663" loading="lazy" decoding="async"><span class="strip-no">Mission 2</span><span class="strip-name">Ambulance Chaser</span><span class="strip-type">main mission</span><span class="strip-detail">Moving the ambulance; early settling-in stretch.</span></a><a href="/walkthrough/#just-moved-in"><img class="strip-img" src="assets/mission-03-just-moved-in.webp" alt="mission 03 just moved in" width="1176" height="655" loading="lazy" decoding="async"><span class="strip-no">Mission 3</span><span class="strip-name">Just Moved In</span><span class="strip-type">main mission</span><span class="strip-detail">Buying supplies; getting established at the Starlet Motel.</span></a><a href="/walkthrough/#girls-trip"><img class="strip-img" src="assets/mission-04-girls-trip.webp" alt="mission 04 girls trip" width="2160" height="1184" loading="lazy" decoding="async"><span class="strip-no">Mission 4</span><span class="strip-name">Girls’ Trip</span><span class="strip-type">main mission</span><span class="strip-detail">Finding Vicki and tracking down Dunk.</span></a><a href="/walkthrough/#moses"><img class="strip-img" src="assets/mission-05-moses.webp" alt="mission 05 moses" width="1776" height="1168" loading="lazy" decoding="async"><span class="strip-no">Mission 5</span><span class="strip-name">Moses</span><span class="strip-type">main mission</span><span class="strip-detail">Taking a vehicle to Moses.</span></a><a href="/walkthrough/#daily-driver"><img class="strip-img" src="assets/mission-06-daily-driver.webp" alt="mission 06 daily driver" width="1920" height="1280" loading="lazy" decoding="async"><span class="strip-no">Mission 6</span><span class="strip-name">Daily Driver</span><span class="strip-type">main mission</span><span class="strip-detail">Stealing the Crawler for Moses.</span></a><a href="/walkthrough/#slam-dunk"><img class="strip-img" src="assets/mission-07-slam-dunk.webp" alt="mission 07 slam dunk" width="1181" height="643" loading="lazy" decoding="async"><span class="strip-no">Mission 7</span><span class="strip-name">Slam Dunk</span><span class="strip-type">main mission</span><span class="strip-detail">Getting Jason’s painkillers.</span></a><a href="/walkthrough/#breakfast-run"><img class="strip-img" src="assets/mission-08-breakfast-run.webp" alt="mission 08 breakfast run" width="1920" height="1280" loading="lazy" decoding="async"><span class="strip-no">Mission 8</span><span class="strip-name">Breakfast Run</span><span class="strip-type">main mission</span><span class="strip-detail">Checking on Jason; character switching is restored.</span></a><a href="/walkthrough/#coffee-break"><img class="strip-img" src="assets/mission-09-coffee-break.webp" alt="mission 09 coffee break" width="1920" height="1280" loading="lazy" decoding="async"><span class="strip-no">Mission 9</span><span class="strip-name">Coffee Break</span><span class="strip-type">main mission</span><span class="strip-detail">Buying Lucia a coffee; breather before the final stretch.</span></a><a href="/walkthrough/#afternoon-delight"><img class="strip-img" src="assets/mission-10-afternoon-delight.webp" alt="mission 10 afternoon delight" width="1920" height="1280" loading="lazy" decoding="async"><span class="strip-no">Mission 10</span><span class="strip-name">Afternoon Delight</span><span class="strip-type">main mission</span><span class="strip-detail">Rob Vicki’s boss; choose your approach.</span></a><a href="/walkthrough/#thrillbillies"><img class="strip-img" src="assets/mission-11-thrillbillies.webp" alt="mission 11 thrillbillies" width="1920" height="1280" loading="lazy" decoding="async"><span class="strip-no">Mission 11</span><span class="strip-name">Thrillbillies</span><span class="strip-type">optional mission</span><span class="strip-detail">Optional mission, tied to Billy’s chain.</span></a><a href="/walkthrough/#twist-wrist-smash-grab"><img class="strip-img" src="assets/mission-12-twist-wrist-smash-grab.webp" alt="mission 12 twist wrist smash grab" width="1920" height="1280" loading="lazy" decoding="async"><span class="strip-no">Mission 12</span><span class="strip-name">Twist Wrist, Smash, Grab</span><span class="strip-type">optional mission</span><span class="strip-detail">Optional mission, also tied to Billy’s chain.</span></a><a href="/walkthrough/#checking-out"><img class="strip-img" src="assets/mission-13-checking-out.webp" alt="mission 13 checking out" width="1920" height="1280" loading="lazy" decoding="async"><span class="strip-no">Mission 13</span><span class="strip-name">Checking Out</span><span class="strip-type">main mission, the Chapter 2 finale</span><span class="strip-detail">Final mission: leaving the Starlet Motel for Vice City; point of no return.</span></a></div>
           <h4>Characters</h4>
           <p>Meet the people who shape the story. Our <a href="/characters/"><strong>gta 6 chapter 2 characters</strong></a> page covers Lucia, Jason and the key figures you will meet in Chapter 2.</p>
+      <div class="h-strip" aria-label="Chapter 2 characters"><a href="/characters/#leads"><span class="strip-no">Character 1</span><span class="strip-name">Jason Duval</span><span class="strip-type">Playable protagonist</span></a><a href="/characters/#leads"><span class="strip-no">Character 2</span><span class="strip-name">Lucia Caminos</span><span class="strip-type">Playable protagonist</span></a><a href="/characters/#roster"><span class="strip-no">Character 3</span><span class="strip-name">Tomás (Tommy)</span><span class="strip-type">Lucia’s son</span></a><a href="/characters/#roster"><span class="strip-no">Character 4</span><span class="strip-name">Vicki</span><span class="strip-type">Gives Lucia her early jobs</span></a><a href="/characters/#roster"><span class="strip-no">Character 5</span><span class="strip-name">Moses</span><span class="strip-type">Handles vehicles and deliveries</span></a><a href="/characters/#roster"><span class="strip-no">Character 6</span><span class="strip-name">Linda</span><span class="strip-type">Manages the Starlet Motel</span></a><a href="/characters/#roster"><span class="strip-no">Character 7</span><span class="strip-name">Dunk</span><span class="strip-type">Port Gellhorn contact</span></a><a href="/characters/#roster"><span class="strip-no">Character 8</span><span class="strip-name">Wyman</span><span class="strip-type">Starlet Motel resident</span></a><a href="/characters/#roster"><span class="strip-no">Character 9</span><span class="strip-name">Frankie Delight</span><span class="strip-type">Owns the Delights venue</span></a><a href="/characters/#roster"><span class="strip-no">Character 10</span><span class="strip-name">Dr. Bill</span><span class="strip-type">Retired doctor</span></a><a href="/characters/#roster"><span class="strip-no">Character 11</span><span class="strip-name">Zach</span><span class="strip-type">Motel guest</span></a><a href="/characters/#roster"><span class="strip-no">Character 12</span><span class="strip-name">Danny</span><span class="strip-type">Motel guest</span></a><a href="/characters/#roster"><span class="strip-no">Character 13</span><span class="strip-name">Caleb</span><span class="strip-type">Farmhand</span></a><a href="/characters/#roster"><span class="strip-no">Character 14</span><span class="strip-name">Stacy</span><span class="strip-type">Owns the Howe farmhouse</span></a><a href="/characters/#roster"><span class="strip-no">Character 15</span><span class="strip-name">Kyle, Billy and Bret</span><span class="strip-type">Strangers &amp; Freaks quest-givers</span></a><a href="/characters/#roster"><span class="strip-no">Character 16</span><span class="strip-name">Kolt &amp; Associates</span><span class="strip-type">Pill crew</span></a></div>
           <h4>Locations</h4>
           <p>The chapter moves into new parts of Leonida. Check out <a href="/locations/"><strong>gta 6 chapter 2 locations</strong></a> for details on Vice City, Port Gellhorn and other important areas shown on the map.</p>
           <h4>Side Missions</h4>
@@ -871,7 +901,7 @@ button,input{ font:inherit; }
     <!-- ================= DON'T MISS ================= -->
     <section class="section" id="dont-miss" aria-label="Ten things you shouldn't miss">
       <div class="narrow">
-        <h2>Ten Things You Shouldn't Miss in GTA 6 Chapter 2</h2>
+        <h2 class="boxed">Ten Things You Shouldn't Miss in GTA 6 Chapter 2</h2>
         <p>Some of the chapter's content is easy to pass by and hard to return to once the finale begins. The ten things below are easy to miss, in short form only — the detail stays on the dedicated pages.</p>
         <ol>
           <li><a href="/locations/#missing-tourists">Investigate the missing persons mystery</a></li>
@@ -892,7 +922,7 @@ button,input{ font:inherit; }
     <!-- ================= FAQ ================= -->
     <section class="section" id="faq" aria-label="Frequently asked questions about GTA 6 Chapter 2">
       <div class="narrow">
-        <h2>Frequently Asked Questions About GTA 6 Chapter 2</h2>
+        <h2 class="boxed">FAQs</h2>
         <div class="faq-item">
           <h3>Do I need to finish Chapter 1 before starting Chapter 2?</h3>
           <p>Yes, in story order. Chapter 2, Paradise Lost, starts after the opening chapter, Just Like Paradise, and continues the same connected story of Jason and Lucia. It does not start as a separate story, so Chapter 1 comes first.</p>
