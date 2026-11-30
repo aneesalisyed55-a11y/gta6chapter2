@@ -616,12 +616,17 @@ button,input{ font:inherit; }
   padding:26px 0 30px;
   font-size:15px;
   color:var(--text-muted);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px 32px;
+  flex-wrap:wrap;
 }
 .footer-legal nav{
   display:flex;
   flex-wrap:wrap;
   gap:8px 0;
-  margin-bottom:14px;
+  margin-bottom:0;
 }
 .footer-legal nav a{ color:var(--text-body); font-size:15px; }
 .footer-legal nav a:hover{ color:var(--magenta); }
@@ -1010,6 +1015,9 @@ button,input{ font:inherit; }
     </div>
 
     <div class="footer-legal">
+      <nav aria-label="Legal pages">
+        <a href="/about-us/">About Us</a><span aria-hidden="true">&middot;</span><a href="/contact-us/">Contact Us</a><span aria-hidden="true">&middot;</span><a href="/privacy-policy/">Privacy Policy</a><span aria-hidden="true">&middot;</span><a href="/dmca/">DMCA</a>
+      </nav>
       <p>&copy; <span id="year">2026</span> GTA 6 Chapter 2.</p>
     </div>
   </footer>
