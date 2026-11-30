@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="GTA 6 Chapter 2">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7c3aed"/>
+      <stop offset="1" stop-color="#ff2e88"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="#060612"/>
+  <rect width="64" height="64" rx="14" fill="url(#g)" opacity="0.55"/>
+  <text x="32" y="33" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#ffffff" textLength="52" lengthAdjust="spacingAndGlyphs">GTA 6</text>
+  <text x="32" y="50" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="700" letter-spacing="1" fill="#a5f3fc" textLength="46" lengthAdjust="spacingAndGlyphs">CHAPTER 2</text>
+</svg>
