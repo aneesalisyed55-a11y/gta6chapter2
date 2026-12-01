@@ -266,7 +266,18 @@ button,input{ font:inherit; }
 
 /* ---------- Sections / rhythm ---------- */
 .section{ padding:96px 0; }
-.section + .section{ border-top:1px solid var(--border); }
+.section + .section{ border-top:3px solid; border-image:linear-gradient(90deg, #7c3aed 0%, #ff2e88 50%, #22d3ee 100%) 1; }
+.hero + .section{ border-top:3px solid; border-image:linear-gradient(90deg, #7c3aed 0%, #ff2e88 50%, #22d3ee 100%) 1; }
+.landmark-table-wrap{overflow-x:auto;border-radius:12px;border:1px solid var(--border-card)}
+table.landmark-table{width:100%;min-width:560px;border-collapse:separate;border-spacing:0}
+table.landmark-table th{background:linear-gradient(90deg,#7c3aed 0%,#ff2e88 50%,#22d3ee 100%);color:#fff;text-align:left;padding:12px 14px;font-size:15px}
+table.landmark-table th:first-child{border-top-left-radius:11px}
+table.landmark-table th:last-child{border-top-right-radius:11px}
+table.landmark-table td{padding:12px 14px;border-top:1px solid var(--border-card);background:var(--surface);vertical-align:top}
+table.landmark-table tbody tr:nth-child(even) td{background:var(--surface-2)}
+table.landmark-table td:first-child{font-weight:700;color:#fff;white-space:nowrap}
+table.landmark-table tbody tr:last-child td:first-child{border-bottom-left-radius:11px}
+table.landmark-table tbody tr:last-child td:last-child{border-bottom-right-radius:11px}
 .section--tight{ padding:72px 0; }
 .eyebrow{
   font-size:15px;
@@ -731,6 +742,122 @@ button,input{ font:inherit; }
         <h1>GTA 6 <span class="accent">Chapter 2</span> Map & Locations, Port Gellhorn, Vice City & New Areas</h1>
         <p class="lede">The chapter moves into new parts of Leonida. Check out <strong>gta 6 chapter 2 locations</strong> for details on Vice City, Port Gellhorn and other important areas shown on the map.</p>
         <p>A note on the map: the areas below are described in text.</p>
+        <div id="gta6-chapter2-map">
+        <style>
+        #gta6-chapter2-map .g2m-card{background:#101024;border:1px solid #2a2a4a;border-radius:16px;overflow:hidden}
+        #gta6-chapter2-map .g2m-card::before{content:"";display:block;height:4px;background:linear-gradient(90deg,#7c3aed 0%,#ff2e88 50%,#22d3ee 100%)}
+        #gta6-chapter2-map .g2m-legend{display:flex;gap:16px;flex-wrap:wrap;padding:12px 16px 0;font-size:13px;color:#f5f5ff}
+        #gta6-chapter2-map svg{display:block;width:100%;height:auto}
+        #gta6-chapter2-map .g2m-pin text{fill:#3b1d2a;font-weight:800;font-size:14px;text-anchor:middle;pointer-events:none}
+        #gta6-chapter2-map .g2m-pin .g2m-dot{fill:#f7a8c4;stroke:#fff;stroke-width:2}
+        #gta6-chapter2-map .g2m-pin.optional .g2m-dot{fill:#d4e157}
+        #gta6-chapter2-map .g2m-pin:hover .g2m-dot,#gta6-chapter2-map .g2m-pin:focus .g2m-dot{fill:#22d3ee}
+        #gta6-chapter2-map .g2m-place rect{fill:#fff;stroke:#060612;stroke-width:1.5}
+        #gta6-chapter2-map .g2m-water-lbl{fill:#9fb8d8;font-size:14px;font-style:italic;font-weight:600}
+        #gta6-chapter2-map .g2m-town-lbl{fill:#fff;font-size:15px;font-weight:700;paint-order:stroke;stroke:#060612;stroke-width:3px}
+        #gta6-chapter2-map .g2m-lbl{fill:#e8e4d8;font-size:13px;font-weight:600;paint-order:stroke;stroke:#060612;stroke-width:3.5px;stroke-linejoin:round}
+        #gta6-chapter2-map .g2m-lbl-small{fill:#e8e4d8;font-size:11px;font-weight:600;paint-order:stroke;stroke:#060612;stroke-width:3px;stroke-linejoin:round}
+        #gta6-chapter2-map .g2m-county{fill:#e8d9a8;opacity:.85;font-size:17px;font-weight:800;letter-spacing:.32em}
+        #gta6-chapter2-map .g2m-shield{font-size:13px;font-weight:800;text-anchor:middle}
+        #gta6-chapter2-map .g2m-detail{padding:18px 20px;border-top:1px solid #2a2a4a}
+        #gta6-chapter2-map .g2m-detail h3{color:#f5f5ff;margin:0 0 4px;font-size:20px}
+        #gta6-chapter2-map .g2m-detail p{margin:0;color:#c9c9da}
+        </style>
+                  <div class="g2m-card">
+        <div class="g2m-legend">
+              <span><span style="display:inline-block;width:12px;height:16px;background:#f7a8c4;border:2px solid #fff;border-radius:50% 50% 50% 0;transform:rotate(-45deg);vertical-align:middle;margin-right:5px"></span>Main mission</span>
+              <span><span style="display:inline-block;width:12px;height:16px;background:#d4e157;border:2px solid #fff;border-radius:50% 50% 50% 0;transform:rotate(-45deg);vertical-align:middle;margin-right:5px"></span>Optional mission</span>
+              <span><span style="display:inline-block;width:10px;height:10px;background:#fff;border:2px solid #060612;transform:rotate(45deg);vertical-align:middle;margin-right:5px"></span>Place (Chapter 2)</span>
+              <span>Faded = outside Chapter 2</span>
+            </div>
+        <svg viewBox="0 0 900 620" role="img" aria-label="Dark game-style schematic map of Kelly County with teardrop mission pins">
+              <defs>
+                <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".012" numOctaves="3" seed="5" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .07 0"/><feComposite operator="over" in2="SourceGraphic"/></filter>
+                <linearGradient id="sea" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1b3550"/><stop offset="1" stop-color="#122238"/></linearGradient>
+                <linearGradient id="land" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#24452f"/><stop offset="1" stop-color="#1d3a2a"/></linearGradient>
+              </defs>
+              <rect width="900" height="620" fill="url(#sea)"/>
+              <path d="M150 0 C120 130 180 210 130 320 C95 410 150 520 115 620 L900 620 L900 0 Z" fill="url(#land)" filter="url(#grain)"/>
+              <ellipse cx="70" cy="90" rx="80" ry="55" fill="#24452f"/>
+              <ellipse cx="230" cy="330" rx="95" ry="70" fill="#24452f"/>
+              <path d="M150 0 C120 130 180 210 130 320 C95 410 150 520 115 620" fill="none" stroke="#d9c27a" stroke-width="9" opacity=".95"/>
+              <path d="M150 0 C120 130 180 210 130 320 C95 410 150 520 115 620" fill="none" stroke="#1b3550" stroke-width="1.5" opacity=".6"/>
+              <path d="M205 300 C170 330 165 380 195 415 C225 448 210 500 180 540" fill="none" stroke="#d9c27a" stroke-width="6" opacity=".8"/>
+              <ellipse cx="330" cy="180" rx="90" ry="70" fill="#4a4460" opacity=".85"/>
+              <ellipse cx="430" cy="330" rx="75" ry="90" fill="#4a4460" opacity=".8"/>
+              <ellipse cx="290" cy="470" rx="110" ry="60" fill="#2a4a33" opacity=".8"/>
+              <path d="M620 0 C600 90 640 160 610 240 C590 300 630 380 610 460" fill="none" stroke="#16283f" stroke-width="12" opacity=".9"/>
+              <path d="M620 0 C600 90 640 160 610 240 C590 300 630 380 610 460" fill="none" stroke="#1b3550" stroke-width="4" opacity=".9"/>
+              <g stroke="#f5c518" stroke-width="7" fill="none" stroke-linecap="round">
+                <path d="M380 0 C370 90 390 160 380 240 C372 300 390 380 380 470"/>
+                <path d="M380 240 C480 230 560 200 650 150"/>
+                <path d="M430 300 C520 320 620 340 760 330"/>
+                <path d="M650 150 C720 110 790 80 870 60"/>
+              </g>
+              <g stroke="#b9a8e8" stroke-width="2.5" fill="none" opacity=".8">
+                <path d="M230 330 C280 320 320 300 360 290"/>
+                <path d="M360 290 C420 280 470 300 520 330"/>
+                <path d="M290 470 C340 450 400 440 450 430"/>
+                <path d="M250 500 C300 480 360 470 420 470"/>
+                <path d="M250 500 C230 520 210 540 190 560"/>
+              </g>
+              <path d="M240 480 C280 460 340 455 380 470 C420 485 400 520 350 525 C300 530 240 520 230 495 C225 478 230 488 240 480 Z" fill="none" stroke="#b9a8e8" stroke-width="2.5" opacity=".8"/>
+              <circle cx="360" cy="300" r="205" fill="none" stroke="#ff6b4a" stroke-width="3"/>
+              <circle cx="360" cy="300" r="214" fill="none" stroke="#fff" stroke-width="1" stroke-dasharray="4 8" opacity=".5"/>
+              <text x="180" y="150" class="g2m-water-lbl">Draper Bay</text>
+              <text x="35" y="440" class="g2m-water-lbl">Borrachero</text>
+              <text x="35" y="460" class="g2m-water-lbl">Sound</text>
+              <text x="330" y="215" class="g2m-town-lbl">Port Gellhorn</text>
+              <text x="640" y="360" class="g2m-county">KELLY COUNTY</text>
+              <g>
+                <rect x="455" y="285" width="46" height="26" rx="5" fill="#1d4ed8" stroke="#fff" stroke-width="1.5"/>
+                <text x="478" y="303" class="g2m-shield" fill="#fff">404</text>
+                <rect x="500" y="395" width="40" height="24" rx="5" fill="#172554" stroke="#f5c518" stroke-width="1.5"/>
+                <text x="520" y="412" class="g2m-shield" fill="#f5c518">62</text>
+                <rect x="800" y="520" width="46" height="24" rx="4" fill="#f8fafc" stroke="#060612" stroke-width="1.5"/>
+                <text x="823" y="537" class="g2m-shield" fill="#060612">183</text>
+              </g>
+              <text x="700" y="60" class="g2m-lbl" opacity=".55">Mount Kalaga National Park (outside)</text>
+              <text x="640" y="545" class="g2m-lbl" opacity=".55">Ambrosia (outside)</text>
+              <text x="130" y="105" class="g2m-lbl" opacity=".55">Buckskin Swamp (outside)</text>
+              
+              <g class="g2m-place"><rect x="353" y="293" width="14" height="14" transform="rotate(45 360 300)"/><title>Port Gellhorn — The Chapter 2 town. The competitor card lists the Starlet Motel, Moses’s garage, Delights, Kingpin Bowling and Avery Pawn here.</title></g>
+              <text x="374" y="304" class="g2m-lbl-small">Port Gellhorn</text>
+              <g class="g2m-place"><rect x="513" y="143" width="14" height="14" transform="rotate(45 520 150)"/><title>Gellhorn Raceway — Raceway inside the Chapter 2 circle.</title></g>
+              <text x="534" y="154" class="g2m-lbl-small">Gellhorn Raceway</text>
+              <g class="g2m-place"><rect x="193" y="243" width="14" height="14" transform="rotate(45 200 250)"/><title>Wild Hog Airfield — Airfield inside the circle. The competitor card calls it ‘most likely’ the Slam Dunk airstrip â a guess, not a fact.</title></g>
+              <text x="214" y="254" class="g2m-lbl-small">Wild Hog Airfield</text>
+              <g class="g2m-place"><rect x="163" y="463" width="14" height="14" transform="rotate(45 170 470)"/><title>Draper Island — Island reached via Bocamar Bridge, inside the circle.</title></g>
+              <text x="184" y="474" class="g2m-lbl-small">Draper Island</text>
+              <g class="g2m-place"><rect x="273" y="153" width="14" height="14" transform="rotate(45 280 160)"/><title>Frogswater — Place inside the Chapter 2 circle; covered on the Locations page.</title></g>
+              <text x="294" y="164" class="g2m-lbl-small">Frogswater</text>
+              <g class="g2m-place"><rect x="463" y="113" width="14" height="14" transform="rotate(45 470 120)"/><title>Manifest Canyon — Place inside the Chapter 2 circle; covered on the Locations page.</title></g>
+              <text x="484" y="124" class="g2m-lbl-small">Manifest Canyon</text>
+              <g class="g2m-place"><rect x="293" y="413" width="14" height="14" transform="rotate(45 300 420)"/><title>Emerald Springs — Place inside the Chapter 2 circle. No Chapter 2 mission or activity is tied to it on our pages.</title></g>
+              <text x="314" y="424" class="g2m-lbl-small">Emerald Springs</text>
+              <g class="g2m-place"><rect x="533" y="373" width="14" height="14" transform="rotate(45 540 380)"/><title>Leonida State Prison — Place inside the Chapter 2 circle on the competitor map. No Chapter 2 mission or activity is tied to it on our pages.</title></g>
+              <text x="554" y="384" class="g2m-lbl-small">Leonida State Prison</text>
+              <text x="430" y="470" class="g2m-lbl-small">Howe Dairy (unverified map label)</text>
+              <text x="520" y="260" class="g2m-lbl-small">Tucker’s Citrus Farms (unverified map label)</text>
+              
+              <a href="/walkthrough/#whats-in-the-bag" aria-label="Mission 1: What’s in the Bag? — Starlet Motel"><g class="g2m-pin main"><path class="g2m-dot" d="M 330 284 C 316 268 319 254 330 254 C 341 254 344 268 330 284 Z"/><text x="330" y="271">1</text></g></a>
+              <a href="/walkthrough/#ambulance-chaser" aria-label="Mission 2: Ambulance Chaser — Starlet Motel area"><g class="g2m-pin main"><path class="g2m-dot" d="M 375 304 C 361 288 364 274 375 274 C 386 274 389 288 375 304 Z"/><text x="375" y="291">2</text></g></a>
+              <a href="/walkthrough/#just-moved-in" aria-label="Mission 3: Just Moved In — Starlet Motel"><g class="g2m-pin main"><path class="g2m-dot" d="M 292 312 C 278 296 281 282 292 282 C 303 282 306 296 292 312 Z"/><text x="292" y="299">3</text></g></a>
+              <a href="/walkthrough/#girls-trip" aria-label="Mission 4: Girls’ Trip — Delights â finding Vicki"><g class="g2m-pin main"><path class="g2m-dot" d="M 460 224 C 446 208 449 194 460 194 C 471 194 474 208 460 224 Z"/><text x="460" y="211">4</text></g></a>
+              <a href="/walkthrough/#moses" aria-label="Mission 5: Moses — Moses’s garage, Watkins Auto Parts"><g class="g2m-pin main"><path class="g2m-dot" d="M 505 344 C 491 328 494 314 505 314 C 516 314 519 328 505 344 Z"/><text x="505" y="331">5</text></g></a>
+              <a href="/walkthrough/#daily-driver" aria-label="Mission 6: Daily Driver — Moses â the Crawler"><g class="g2m-pin main"><path class="g2m-dot" d="M 465 319 C 451 303 454 289 465 289 C 476 289 479 303 465 319 Z"/><text x="465" y="306">6</text></g></a>
+              <a href="/walkthrough/#slam-dunk" aria-label="Mission 7: Slam Dunk — Port Gellhorn â Dunk"><g class="g2m-pin main"><path class="g2m-dot" d="M 360 364 C 346 348 349 334 360 334 C 371 334 374 348 360 364 Z"/><text x="360" y="351">7</text></g></a>
+              <a href="/walkthrough/#breakfast-run" aria-label="Mission 8: Breakfast Run — Hank’s Waffles and nearby shops"><g class="g2m-pin main"><path class="g2m-dot" d="M 245 409 C 231 393 234 379 245 379 C 256 379 259 393 245 409 Z"/><text x="245" y="396">8</text></g></a>
+              <a href="/walkthrough/#coffee-break" aria-label="Mission 9: Coffee Break — Starlet Motel kitchen"><g class="g2m-pin main"><path class="g2m-dot" d="M 315 334 C 301 318 304 304 315 304 C 326 304 329 318 315 334 Z"/><text x="315" y="321">9</text></g></a>
+              <a href="/walkthrough/#afternoon-delight" aria-label="Mission 10: Afternoon Delight — Delights Cabaret"><g class="g2m-pin main"><path class="g2m-dot" d="M 500 209 C 486 193 489 179 500 179 C 511 179 514 193 500 209 Z"/><text x="500" y="196">10</text></g></a>
+              <a href="/walkthrough/#thrillbillies" aria-label="Mission 11: Thrillbillies — Thrillbilly Mud Club"><g class="g2m-pin optional"><path class="g2m-dot" d="M 510 424 C 496 408 499 394 510 394 C 521 394 524 408 510 424 Z"/><text x="510" y="411">11</text></g></a>
+              <a href="/walkthrough/#twist-wrist-smash-grab" aria-label="Mission 12: Twist Wrist, Smash, Grab — Port Gellhorn area"><g class="g2m-pin optional"><path class="g2m-dot" d="M 420 424 C 406 408 409 394 420 394 C 431 394 434 408 420 424 Z"/><text x="420" y="411">12</text></g></a>
+              <a href="/walkthrough/#checking-out" aria-label="Mission 13: Checking Out — Starlet Motel, leaving for Vice City"><g class="g2m-pin main"><path class="g2m-dot" d="M 345 254 C 331 238 334 224 345 224 C 356 224 359 238 345 254 Z"/><text x="345" y="241">13</text></g></a>
+            </svg>
+                    <div class="g2m-detail">
+                      <h3>Click a pin to open its mission</h3>
+                      <p>Click any numbered pin on the map to open that mission&rsquo;s walkthrough &mdash; every Chapter 2 mission is on this map. Click a diamond marker to see a place name.</p>
+                </div>
       </div>
     </section>
 
@@ -752,7 +879,8 @@ button,input{ font:inherit; }
         <p>The E3 and F3 squares on Rockstar&rsquo;s printable poster are poster labels, not in-game coordinates. Verified grid references are not available for every named place, so none are invented here. Use the in-game map and active objective markers to reach destinations.</p>
         <p>Map sources and accuracy: Rockstar&rsquo;s printable poster shows regional scale and the E3 and F3 label squares, with E3 marking the town and F3 the raceway. These are poster labels, not in-game coordinates or town boundaries. Treat community map pins as estimates and use in-game objective markers to check entrances. No coordinates are given on this page. Use the official poster for bearings across Leonida, and the in-game map and active objective to reach destinations.</p>
         <h3>Choose a Port Gellhorn Landmark</h3>
-        <table>
+        <div class="landmark-table-wrap">
+        <table class="landmark-table">
           <thead>
             <tr><th scope="col">Landmark</th><th scope="col">Where to look</th><th scope="col">How to reach it</th></tr>
           </thead>
@@ -764,6 +892,7 @@ button,input{ font:inherit; }
             <tr><td>Gellhorn Raceway</td><td>South of town, west of I-404, grid F3 on Rockstar&rsquo;s poster</td><td>Follow the access road or the active event waypoint</td></tr>
           </tbody>
         </table>
+        </div>
         <h3>How to Reach Port Gellhorn in the Story</h3>
         <p>Chapter 2&rsquo;s story takes you to the Starlet Motel, on the Historic Route 628 corridor east of town, where the opening mission starts. Your visit to Delights Cabaret then leads west from the motel into Port Gellhorn. This is when the story brings you into the area; it does not mark the earliest possible free-roam access to every part of Kelly County.</p>
         <h3>Map Exploration Recommendations</h3>
@@ -798,131 +927,7 @@ button,input{ font:inherit; }
         </figure>
       </div>
     </section>
-    <!-- ================= GTA 6 CHAPTER 2 MAP ================= -->
-    <section class="section" id="chapter-2-map" aria-label="GTA 6 Chapter 2 Map">
-      <div class="narrow">
-        <h2>GTA 6 Chapter 2 Map</h2>
-        <div id="gta6-chapter2-map">
-<style>
-#gta6-chapter2-map .g2m-card{background:#101024;border:1px solid #2a2a4a;border-radius:16px;overflow:hidden}
-#gta6-chapter2-map .g2m-card::before{content:"";display:block;height:4px;background:linear-gradient(90deg,#7c3aed 0%,#ff2e88 50%,#22d3ee 100%)}
-#gta6-chapter2-map .g2m-legend{display:flex;gap:16px;flex-wrap:wrap;padding:12px 16px 0;font-size:13px;color:#f5f5ff}
-#gta6-chapter2-map svg{display:block;width:100%;height:auto}
-#gta6-chapter2-map .g2m-pin text{fill:#3b1d2a;font-weight:800;font-size:14px;text-anchor:middle;pointer-events:none}
-#gta6-chapter2-map .g2m-pin .g2m-dot{fill:#f7a8c4;stroke:#fff;stroke-width:2}
-#gta6-chapter2-map .g2m-pin.optional .g2m-dot{fill:#d4e157}
-#gta6-chapter2-map .g2m-pin:hover .g2m-dot,#gta6-chapter2-map .g2m-pin:focus .g2m-dot{fill:#22d3ee}
-#gta6-chapter2-map .g2m-place rect{fill:#fff;stroke:#060612;stroke-width:1.5}
-#gta6-chapter2-map .g2m-water-lbl{fill:#9fb8d8;font-size:14px;font-style:italic;font-weight:600}
-#gta6-chapter2-map .g2m-town-lbl{fill:#fff;font-size:15px;font-weight:700;paint-order:stroke;stroke:#060612;stroke-width:3px}
-#gta6-chapter2-map .g2m-lbl{fill:#e8e4d8;font-size:13px;font-weight:600;paint-order:stroke;stroke:#060612;stroke-width:3.5px;stroke-linejoin:round}
-#gta6-chapter2-map .g2m-lbl-small{fill:#e8e4d8;font-size:11px;font-weight:600;paint-order:stroke;stroke:#060612;stroke-width:3px;stroke-linejoin:round}
-#gta6-chapter2-map .g2m-county{fill:#e8d9a8;opacity:.85;font-size:17px;font-weight:800;letter-spacing:.32em}
-#gta6-chapter2-map .g2m-shield{font-size:13px;font-weight:800;text-anchor:middle}
-#gta6-chapter2-map .g2m-detail{padding:18px 20px;border-top:1px solid #2a2a4a}
-#gta6-chapter2-map .g2m-detail h3{color:#f5f5ff;margin:0 0 4px;font-size:20px}
-#gta6-chapter2-map .g2m-detail p{margin:0;color:#c9c9da}
-</style>
-          <div class="g2m-card">
-<div class="g2m-legend">
-      <span><span style="display:inline-block;width:12px;height:16px;background:#f7a8c4;border:2px solid #fff;border-radius:50% 50% 50% 0;transform:rotate(-45deg);vertical-align:middle;margin-right:5px"></span>Main mission</span>
-      <span><span style="display:inline-block;width:12px;height:16px;background:#d4e157;border:2px solid #fff;border-radius:50% 50% 50% 0;transform:rotate(-45deg);vertical-align:middle;margin-right:5px"></span>Optional mission</span>
-      <span><span style="display:inline-block;width:10px;height:10px;background:#fff;border:2px solid #060612;transform:rotate(45deg);vertical-align:middle;margin-right:5px"></span>Place (Chapter 2)</span>
-      <span>Faded = outside Chapter 2</span>
-    </div>
-<svg viewBox="0 0 900 620" role="img" aria-label="Dark game-style schematic map of Kelly County with teardrop mission pins">
-      <defs>
-        <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".012" numOctaves="3" seed="5" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .07 0"/><feComposite operator="over" in2="SourceGraphic"/></filter>
-        <linearGradient id="sea" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1b3550"/><stop offset="1" stop-color="#122238"/></linearGradient>
-        <linearGradient id="land" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#24452f"/><stop offset="1" stop-color="#1d3a2a"/></linearGradient>
-      </defs>
-      <rect width="900" height="620" fill="url(#sea)"/>
-      <path d="M150 0 C120 130 180 210 130 320 C95 410 150 520 115 620 L900 620 L900 0 Z" fill="url(#land)" filter="url(#grain)"/>
-      <ellipse cx="70" cy="90" rx="80" ry="55" fill="#24452f"/>
-      <ellipse cx="230" cy="330" rx="95" ry="70" fill="#24452f"/>
-      <path d="M150 0 C120 130 180 210 130 320 C95 410 150 520 115 620" fill="none" stroke="#d9c27a" stroke-width="9" opacity=".95"/>
-      <path d="M150 0 C120 130 180 210 130 320 C95 410 150 520 115 620" fill="none" stroke="#1b3550" stroke-width="1.5" opacity=".6"/>
-      <path d="M205 300 C170 330 165 380 195 415 C225 448 210 500 180 540" fill="none" stroke="#d9c27a" stroke-width="6" opacity=".8"/>
-      <ellipse cx="330" cy="180" rx="90" ry="70" fill="#4a4460" opacity=".85"/>
-      <ellipse cx="430" cy="330" rx="75" ry="90" fill="#4a4460" opacity=".8"/>
-      <ellipse cx="290" cy="470" rx="110" ry="60" fill="#2a4a33" opacity=".8"/>
-      <path d="M620 0 C600 90 640 160 610 240 C590 300 630 380 610 460" fill="none" stroke="#16283f" stroke-width="12" opacity=".9"/>
-      <path d="M620 0 C600 90 640 160 610 240 C590 300 630 380 610 460" fill="none" stroke="#1b3550" stroke-width="4" opacity=".9"/>
-      <g stroke="#f5c518" stroke-width="7" fill="none" stroke-linecap="round">
-        <path d="M380 0 C370 90 390 160 380 240 C372 300 390 380 380 470"/>
-        <path d="M380 240 C480 230 560 200 650 150"/>
-        <path d="M430 300 C520 320 620 340 760 330"/>
-        <path d="M650 150 C720 110 790 80 870 60"/>
-      </g>
-      <g stroke="#b9a8e8" stroke-width="2.5" fill="none" opacity=".8">
-        <path d="M230 330 C280 320 320 300 360 290"/>
-        <path d="M360 290 C420 280 470 300 520 330"/>
-        <path d="M290 470 C340 450 400 440 450 430"/>
-        <path d="M250 500 C300 480 360 470 420 470"/>
-        <path d="M250 500 C230 520 210 540 190 560"/>
-      </g>
-      <path d="M240 480 C280 460 340 455 380 470 C420 485 400 520 350 525 C300 530 240 520 230 495 C225 478 230 488 240 480 Z" fill="none" stroke="#b9a8e8" stroke-width="2.5" opacity=".8"/>
-      <circle cx="360" cy="300" r="205" fill="none" stroke="#ff6b4a" stroke-width="3"/>
-      <circle cx="360" cy="300" r="214" fill="none" stroke="#fff" stroke-width="1" stroke-dasharray="4 8" opacity=".5"/>
-      <text x="180" y="150" class="g2m-water-lbl">Draper Bay</text>
-      <text x="35" y="440" class="g2m-water-lbl">Borrachero</text>
-      <text x="35" y="460" class="g2m-water-lbl">Sound</text>
-      <text x="330" y="215" class="g2m-town-lbl">Port Gellhorn</text>
-      <text x="640" y="360" class="g2m-county">KELLY COUNTY</text>
-      <g>
-        <rect x="455" y="285" width="46" height="26" rx="5" fill="#1d4ed8" stroke="#fff" stroke-width="1.5"/>
-        <text x="478" y="303" class="g2m-shield" fill="#fff">404</text>
-        <rect x="500" y="395" width="40" height="24" rx="5" fill="#172554" stroke="#f5c518" stroke-width="1.5"/>
-        <text x="520" y="412" class="g2m-shield" fill="#f5c518">62</text>
-        <rect x="800" y="520" width="46" height="24" rx="4" fill="#f8fafc" stroke="#060612" stroke-width="1.5"/>
-        <text x="823" y="537" class="g2m-shield" fill="#060612">183</text>
-      </g>
-      <text x="700" y="60" class="g2m-lbl" opacity=".55">Mount Kalaga National Park (outside)</text>
-      <text x="640" y="545" class="g2m-lbl" opacity=".55">Ambrosia (outside)</text>
-      <text x="130" y="105" class="g2m-lbl" opacity=".55">Buckskin Swamp (outside)</text>
-      
-      <g class="g2m-place"><rect x="353" y="293" width="14" height="14" transform="rotate(45 360 300)"/><title>Port Gellhorn — The Chapter 2 town. The competitor card lists the Starlet Motel, Moses’s garage, Delights, Kingpin Bowling and Avery Pawn here.</title></g>
-      <text x="374" y="304" class="g2m-lbl-small">Port Gellhorn</text>
-      <g class="g2m-place"><rect x="513" y="143" width="14" height="14" transform="rotate(45 520 150)"/><title>Gellhorn Raceway — Raceway inside the Chapter 2 circle.</title></g>
-      <text x="534" y="154" class="g2m-lbl-small">Gellhorn Raceway</text>
-      <g class="g2m-place"><rect x="193" y="243" width="14" height="14" transform="rotate(45 200 250)"/><title>Wild Hog Airfield — Airfield inside the circle. The competitor card calls it ‘most likely’ the Slam Dunk airstrip â a guess, not a fact.</title></g>
-      <text x="214" y="254" class="g2m-lbl-small">Wild Hog Airfield</text>
-      <g class="g2m-place"><rect x="163" y="463" width="14" height="14" transform="rotate(45 170 470)"/><title>Draper Island — Island reached via Bocamar Bridge, inside the circle.</title></g>
-      <text x="184" y="474" class="g2m-lbl-small">Draper Island</text>
-      <g class="g2m-place"><rect x="273" y="153" width="14" height="14" transform="rotate(45 280 160)"/><title>Frogswater — Place inside the Chapter 2 circle; covered on the Locations page.</title></g>
-      <text x="294" y="164" class="g2m-lbl-small">Frogswater</text>
-      <g class="g2m-place"><rect x="463" y="113" width="14" height="14" transform="rotate(45 470 120)"/><title>Manifest Canyon — Place inside the Chapter 2 circle; covered on the Locations page.</title></g>
-      <text x="484" y="124" class="g2m-lbl-small">Manifest Canyon</text>
-      <g class="g2m-place"><rect x="293" y="413" width="14" height="14" transform="rotate(45 300 420)"/><title>Emerald Springs — Place inside the Chapter 2 circle. No Chapter 2 mission or activity is tied to it on our pages.</title></g>
-      <text x="314" y="424" class="g2m-lbl-small">Emerald Springs</text>
-      <g class="g2m-place"><rect x="533" y="373" width="14" height="14" transform="rotate(45 540 380)"/><title>Leonida State Prison — Place inside the Chapter 2 circle on the competitor map. No Chapter 2 mission or activity is tied to it on our pages.</title></g>
-      <text x="554" y="384" class="g2m-lbl-small">Leonida State Prison</text>
-      <text x="430" y="470" class="g2m-lbl-small">Howe Dairy (unverified map label)</text>
-      <text x="520" y="260" class="g2m-lbl-small">Tucker’s Citrus Farms (unverified map label)</text>
-      
-      <a href="/walkthrough/#whats-in-the-bag" aria-label="Mission 1: What’s in the Bag? — Starlet Motel"><g class="g2m-pin main"><path class="g2m-dot" d="M 330 284 C 316 268 319 254 330 254 C 341 254 344 268 330 284 Z"/><text x="330" y="271">1</text></g></a>
-      <a href="/walkthrough/#ambulance-chaser" aria-label="Mission 2: Ambulance Chaser — Starlet Motel area"><g class="g2m-pin main"><path class="g2m-dot" d="M 375 304 C 361 288 364 274 375 274 C 386 274 389 288 375 304 Z"/><text x="375" y="291">2</text></g></a>
-      <a href="/walkthrough/#just-moved-in" aria-label="Mission 3: Just Moved In — Starlet Motel"><g class="g2m-pin main"><path class="g2m-dot" d="M 292 312 C 278 296 281 282 292 282 C 303 282 306 296 292 312 Z"/><text x="292" y="299">3</text></g></a>
-      <a href="/walkthrough/#girls-trip" aria-label="Mission 4: Girls’ Trip — Delights â finding Vicki"><g class="g2m-pin main"><path class="g2m-dot" d="M 460 224 C 446 208 449 194 460 194 C 471 194 474 208 460 224 Z"/><text x="460" y="211">4</text></g></a>
-      <a href="/walkthrough/#moses" aria-label="Mission 5: Moses — Moses’s garage, Watkins Auto Parts"><g class="g2m-pin main"><path class="g2m-dot" d="M 505 344 C 491 328 494 314 505 314 C 516 314 519 328 505 344 Z"/><text x="505" y="331">5</text></g></a>
-      <a href="/walkthrough/#daily-driver" aria-label="Mission 6: Daily Driver — Moses â the Crawler"><g class="g2m-pin main"><path class="g2m-dot" d="M 465 319 C 451 303 454 289 465 289 C 476 289 479 303 465 319 Z"/><text x="465" y="306">6</text></g></a>
-      <a href="/walkthrough/#slam-dunk" aria-label="Mission 7: Slam Dunk — Port Gellhorn â Dunk"><g class="g2m-pin main"><path class="g2m-dot" d="M 360 364 C 346 348 349 334 360 334 C 371 334 374 348 360 364 Z"/><text x="360" y="351">7</text></g></a>
-      <a href="/walkthrough/#breakfast-run" aria-label="Mission 8: Breakfast Run — Hank’s Waffles and nearby shops"><g class="g2m-pin main"><path class="g2m-dot" d="M 245 409 C 231 393 234 379 245 379 C 256 379 259 393 245 409 Z"/><text x="245" y="396">8</text></g></a>
-      <a href="/walkthrough/#coffee-break" aria-label="Mission 9: Coffee Break — Starlet Motel kitchen"><g class="g2m-pin main"><path class="g2m-dot" d="M 315 334 C 301 318 304 304 315 304 C 326 304 329 318 315 334 Z"/><text x="315" y="321">9</text></g></a>
-      <a href="/walkthrough/#afternoon-delight" aria-label="Mission 10: Afternoon Delight — Delights Cabaret"><g class="g2m-pin main"><path class="g2m-dot" d="M 500 209 C 486 193 489 179 500 179 C 511 179 514 193 500 209 Z"/><text x="500" y="196">10</text></g></a>
-      <a href="/walkthrough/#thrillbillies" aria-label="Mission 11: Thrillbillies — Thrillbilly Mud Club"><g class="g2m-pin optional"><path class="g2m-dot" d="M 510 424 C 496 408 499 394 510 394 C 521 394 524 408 510 424 Z"/><text x="510" y="411">11</text></g></a>
-      <a href="/walkthrough/#twist-wrist-smash-grab" aria-label="Mission 12: Twist Wrist, Smash, Grab — Port Gellhorn area"><g class="g2m-pin optional"><path class="g2m-dot" d="M 420 424 C 406 408 409 394 420 394 C 431 394 434 408 420 424 Z"/><text x="420" y="411">12</text></g></a>
-      <a href="/walkthrough/#checking-out" aria-label="Mission 13: Checking Out — Starlet Motel, leaving for Vice City"><g class="g2m-pin main"><path class="g2m-dot" d="M 345 254 C 331 238 334 224 345 224 C 356 224 359 238 345 254 Z"/><text x="345" y="241">13</text></g></a>
-    </svg>
-            <div class="g2m-detail">
-              <h3>Click a pin to open its mission</h3>
-              <p>Click any numbered pin on the map to open that mission&rsquo;s walkthrough &mdash; every Chapter 2 mission is on this map. Click a diamond marker to see a place name.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-    <!-- ================= THE STARLET MOTEL ================= -->
+        <!-- ================= THE STARLET MOTEL ================= -->
     <section class="section" id="starlet-motel" aria-label="The Starlet Motel">
       <div class="narrow">
         <h2>The Starlet Motel: Chapter 2 Safehouse and Hub</h2>
