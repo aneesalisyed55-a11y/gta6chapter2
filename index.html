@@ -280,7 +280,10 @@ button,input{ font:inherit; }
   letter-spacing:.01em;
   margin-bottom:28px;
 }
-#what-is{ position:relative; isolation:isolate; }
+#what-is{ position:relative; isolation:isolate; border-top:3px solid; border-image:linear-gradient(90deg, #7c3aed 0%, #ff2e88 50%, #22d3ee 100%) 1; padding-bottom:24px; }
+#overview{ padding-top:24px; }
+#overview h2.boxed{ margin-bottom:12px; }
+#overview .section-media{ margin-top:0; }
 #what-is::before{ content:""; position:absolute; top:0; bottom:0; left:50%; width:100vw; transform:translateX(-50%); z-index:0; background:linear-gradient(135deg, rgba(124,58,237,.38) 0%, rgba(233,30,140,.30) 48%, rgba(34,211,238,.18) 100%); }
 #what-is::after{ content:""; position:absolute; top:0; bottom:0; left:50%; width:100vw; transform:translateX(-50%); z-index:0; background:linear-gradient(180deg, rgba(6,6,18,.72) 0%, rgba(6,6,18,.55) 45%, rgba(6,6,18,.80) 100%); }
 #what-is .narrow{ position:relative; z-index:1; }
