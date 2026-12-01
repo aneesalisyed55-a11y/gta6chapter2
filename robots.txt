@@ -1,0 +1,5 @@
+# Allow all crawlers, including AI crawlers
+User-agent: *
+Allow: /
+
+Sitemap: https://gta6chapter2.vercel.app/sitemap.xml
