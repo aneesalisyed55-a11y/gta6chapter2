@@ -701,6 +701,19 @@ button,input{ font:inherit; }
 .h-strip .strip-name{display:block;font-size:18px;line-height:1.35;color:var(--text)}
 .h-strip .strip-type{display:block;font-size:14px;color:var(--muted);margin-top:8px}
 .h-strip .strip-img{display:block;width:100%;height:120px;object-fit:cover;border-radius:10px;margin-bottom:10px}
+#mission-list .h-strip{flex-direction:column;overflow-x:visible;scroll-snap-type:none;padding:6px 2px 0}
+#mission-list .h-strip a{flex:0 0 auto;display:grid;grid-template-columns:170px 1fr;column-gap:18px;align-items:center;padding:14px 18px}
+#mission-list .h-strip .strip-img{grid-column:1;grid-row:1/span 3;width:170px;height:100px;margin:0}
+#mission-list .h-strip .strip-no{grid-column:2;grid-row:1;margin:0;align-self:end}
+#mission-list .h-strip .strip-name{grid-column:2;grid-row:2}
+#mission-list .h-strip .strip-type{grid-column:2;grid-row:3;margin:0;align-self:start}
+@media (max-width:600px){
+#mission-list .h-strip a{grid-template-columns:1fr}
+#mission-list .h-strip .strip-img{grid-column:1;grid-row:auto;width:100%;height:170px;margin-bottom:10px}
+#mission-list .h-strip .strip-no,#mission-list .h-strip .strip-name,#mission-list .h-strip .strip-type{grid-column:1;grid-row:auto;align-self:auto}
+#mission-list .h-strip .strip-no{margin-bottom:4px}
+#mission-list .h-strip .strip-type{margin-top:6px}
+}
 </style>
 </head>
 <body>
@@ -804,7 +817,7 @@ button,input{ font:inherit; }
     <section class="section" id="how-many" aria-label="How Many Missions Are There in GTA 6 Chapter 2?">
       <div class="narrow">
         <h2>How Many Missions Are There in GTA 6 Chapter 2?</h2>
-        <p>There is no single agreed count for Chapter 2, and the published figures differ:</p>
+        <p>This page lists 13 missions in Chapter 2 &mdash; 11 main missions and 2 optional missions &mdash; but there is no single agreed published count, because different sources count different things:</p>
         <ul>
           <li>GameRant: 11 main missions plus 2 optional ones</li>
           <li>DualShockers: 13</li>
