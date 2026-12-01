@@ -706,6 +706,10 @@ h2.boxed{
 <style>
 .mission-media{margin:22px 0 6px}
 .mission-img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:14px;border:1px solid var(--border-card, rgba(255,255,255,.14))}
+@media (min-width:641px){
+  .hero-media{max-width:800px;margin-inline:auto}
+  .mission-media{max-width:620px;margin:22px auto 6px}
+}
 @media (max-width:640px){
   .hero-media{aspect-ratio:16/9}
   .hero-media--photo img{height:100%;object-fit:cover}
