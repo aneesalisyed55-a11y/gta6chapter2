@@ -553,6 +553,16 @@ button,input{ font:inherit; }
 .info-card h3{ font-size:24px; margin-bottom:12px; }
 .info-card p + p{ margin-top:12px; }
 .info-card--wide{ grid-column:1 / -1; }
+#leads .info-grid{ margin-top:28px; }
+#leads .info-card{ padding:0; overflow:hidden; }
+#leads .info-card__media{ height:220px; display:flex; align-items:center; justify-content:center; text-align:center; padding:20px; border-bottom:1px solid var(--border-card); font-size:14px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--text-muted); }
+#leads .info-card__media img{ width:100%; height:100%; object-fit:cover; display:block; }
+#leads .info-card__media--jason img{ object-position:left top; }
+#leads .info-card__media--lucia img{ object-fit:contain; object-position:left top; }
+#leads .info-card__media:has(img){ padding:0; }
+#leads .info-card__media--jason{ background:linear-gradient(135deg, #1a1a38 0%, #2a1550 55%, #3a1040 100%); }
+#leads .info-card__media--lucia{ background:linear-gradient(135deg, #0d2b3a 0%, #12294a 55%, #1a1a38 100%); }
+#leads .info-card__body{ padding:28px; }
 
 /* ---------- Guide list / FAQ ---------- */
 .guide-list{
@@ -793,10 +803,24 @@ button,input{ font:inherit; }
     <section class="section" id="leads" aria-label="Jason Duval and Lucia Caminos">
       <div class="narrow">
         <h2>Jason Duval and Lucia Caminos Are the Two Characters You Play</h2>
-        <h3>Jason Duval</h3>
-        <p>Jason Duval is one of the two playable protagonists of GTA 6 Chapter 2. He is separated from Lucia Caminos when the chapter begins and rejoins her at the Starlet Motel in Port Gellhorn as it progresses. When he becomes playable again is covered in its own section below.</p>
-        <h3>Lucia Caminos</h3>
-        <p>Lucia is the other playable protagonist. The GTA 6 Chapter 2 Lucia story begins with her release from prison, and the chapter follows her as she settles into the Starlet Motel, rebuilds contact with Jason, and takes on the early jobs. She also has a son, Tom&aacute;s, or Tommy.</p>
+        <div class="info-grid">
+          <article class="info-card">
+            <!-- PICTURE SLOT: Jason Duval picture -->
+            <div class="info-card__media info-card__media--jason"><img src="/assets/jason-duval.webp" alt="Jason Duval looking off to the side at sunset in Vice City" width="777" height="624" loading="lazy" decoding="async"></div>
+            <div class="info-card__body">
+              <h3>Jason Duval</h3>
+              <p>Jason Duval is one of the two playable protagonists of GTA 6 Chapter 2. He is separated from Lucia Caminos when the chapter begins and rejoins her at the Starlet Motel in Port Gellhorn as it progresses. When he becomes playable again is covered in its own section below.</p>
+            </div>
+          </article>
+          <article class="info-card">
+            <!-- PICTURE SLOT: Lucia Caminos picture -->
+            <div class="info-card__media info-card__media--lucia"><img src="/assets/lucia-caminos.webp" alt="Lucia Caminos looking back over her shoulder at sunset in Vice City" width="806" height="617" loading="lazy" decoding="async"></div>
+            <div class="info-card__body">
+              <h3>Lucia Caminos</h3>
+              <p>Lucia is the other playable protagonist. The GTA 6 Chapter 2 Lucia story begins with her release from prison, and the chapter follows her as she settles into the Starlet Motel, rebuilds contact with Jason, and takes on the early jobs. She also has a son, Tom&aacute;s, or Tommy.</p>
+            </div>
+          </article>
+        </div>
         <h3 id="what-changes-playing-as-lucia">What Changes When You Start Playing as Lucia?</h3>
         <p>Switching to Lucia changes whose story you follow; it is not a power upgrade. You get her own missions, her own clothing and customization choices, and stats managed separately from Jason&rsquo;s. Her core capabilities match his, with no difference in speed, strength, driving or shooting, and no special ability that belongs only to her. The time you spend with each character develops that character&rsquo;s own stats.</p>
       </div>
