@@ -410,6 +410,14 @@ h2.boxed{
   margin-top:30px;
 }
 
+/* ---------- Hero info cards ---------- */
+.hero-cards{ display:grid; grid-template-columns:repeat(3, 1fr); gap:16px; max-width:860px; margin:28px auto 0; text-align:left; }
+.hero-card{ background:var(--surface); border:1px solid var(--border-card); border-radius:var(--radius-md); padding:24px; padding-top:28px; position:relative; overflow:hidden; }
+.hero-card::before{ content:""; position:absolute; top:0; left:0; right:0; height:4px; background:linear-gradient(90deg, #7c3aed 0%, #ff2e88 50%, #22d3ee 100%); }
+.hero-card strong{ display:block; font-size:19px; margin-bottom:8px; }
+.hero-card p{ margin:0; }
+@media (max-width:700px){ .hero-cards{ grid-template-columns:1fr; } }
+
 /* ---------- Card grid ---------- */
 .card-grid{
   display:grid;
@@ -788,8 +796,11 @@ h2.boxed{
         <p class="eyebrow">Paradise Lost &middot; Chapter 2</p>
         <h1>GTA 6 <span class="accent">Chapter 2</span> (Paradise Lost): Everything You Need to Know</h1>
         <p class="lede">GTA 6 Chapter 2, known as <strong>Paradise Lost</strong>, is an important part of the main story in Grand Theft Auto VI. It continues the journey of Jason Duval and Lucia Caminos across the fictional state of Leonida, shifting the narrative to a different environment and bringing new developments into both protagonists&rsquo; lives.</p>
-        <p>The chapter changes the balance between story progression, exploration, criminal activities, and character development. Whether you are playing the main storyline for the first time or checking the details before continuing your save, knowing where this chapter sits in the wider game makes it easier to follow.</p>
-        <p>Here is what Chapter 2 is about, where it fits into the overall narrative, what sets its gameplay experience apart, and what to consider before you progress. The pages below cover missions, characters, locations, optional activities, and other details of the chapter.</p>
+        <div class="hero-cards">
+          <div class="hero-card"><p><strong>A new balance</strong>The chapter changes the balance between story progression, exploration, criminal activities, and character development.</p></div>
+          <div class="hero-card"><p><strong>Where it sits</strong>Whether you are playing the main storyline for the first time or checking the details before continuing your save, knowing where this chapter sits in the wider game makes it easier to follow.</p></div>
+          <div class="hero-card"><p><strong>What this page covers</strong>What Chapter 2 is about, where it fits into the overall narrative, what sets its gameplay experience apart, and what to consider before you progress: missions, characters, locations, and optional activities.</p></div>
+        </div>
       </div>
     </section>
 
