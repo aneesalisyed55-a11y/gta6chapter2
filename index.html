@@ -736,6 +736,10 @@ button,input{ font:inherit; }
   html{ scroll-behavior:auto; }
   *,*::before,*::after{ transition:none !important; }
 }
+.h3-card{position:relative;overflow:hidden;background:var(--surface);border:1px solid var(--border-card);border-radius:var(--radius-md);padding:24px 28px;padding-top:28px;margin-top:20px}
+.h3-card::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,#7c3aed 0%,#ff2e88 50%,#22d3ee 100%)}
+.h3-card>h3{font-size:24px;line-height:1.25;margin-bottom:12px}
+.h3-card p+p{margin-top:12px}
 </style>
 </head>
 <body>
@@ -872,8 +876,10 @@ button,input{ font:inherit; }
         <p>Port Gellhorn becomes an important location at this point in the story. Its atmosphere and surroundings set this stretch apart from the earlier events in the Leonida Keys.</p>
         <p>The move also serves the wider structure of GTA VI. The chapters are not isolated episodes: character development, story events, and changing circumstances connect one stage of the game to the next.</p>
         <p>That makes Paradise Lost an important bridge between the opening events and the larger developments later in the game.</p>
+        <div class="h3-card">
         <h3>When Is Chapter 2 in GTA 6?</h3>
         <p>Chapter 2 is the second chapter of the story. It comes after the opening chapter and takes the story to Port Gellhorn.</p>
+        </div>
       </div>
     </section>
 

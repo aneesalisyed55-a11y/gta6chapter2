@@ -694,6 +694,10 @@ button,input{ font:inherit; }
   html{ scroll-behavior:auto; }
   *,*::before,*::after{ transition:none !important; }
 }
+.h3-card{position:relative;overflow:hidden;background:var(--surface);border:1px solid var(--border-card);border-radius:var(--radius-md);padding:24px 28px;padding-top:28px;margin-top:20px}
+.h3-card::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,#7c3aed 0%,#ff2e88 50%,#22d3ee 100%)}
+.h3-card>h3{font-size:24px;line-height:1.25;margin-bottom:12px}
+.h3-card p+p{margin-top:12px}
 </style>
 <style>
 .h-strip{display:flex;gap:14px;overflow-x:auto;padding:6px 2px 14px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
@@ -831,14 +835,22 @@ button,input{ font:inherit; }
           <li>PowerPyx: 27 items once optional jobs and small tasks are included</li>
         </ul>
         <p>Rather than assert one total, this page keeps main missions, optional missions, and small tasks as three separate categories.</p>
+        <div class="h3-card">
         <h3>Why Do Mission Totals Differ?</h3>
         <p>Rockstar has published no official mission count for Chapter 2, so no figure is settled. The totals differ because each one counts different things. Some include only the mandatory story missions, some add Billy's two optional missions, and some also take in optional jobs and small Story-list tasks. That is why you will see the same chapter listed at 11, 12, 13, or more missions.</p>
+        </div>
+        <div class="h3-card">
         <h3>GTA 6 Chapter 2 Main Missions</h3>
         <p>These are the mandatory missions that carry the Chapter 2 story from the Starlet Motel to the finale. Every playthrough must complete them.</p>
+        </div>
+        <div class="h3-card">
         <h3>Optional missions</h3>
         <p>Optional missions sit on the Story list and include Thrillbillies and Twist Wrist, Smash, Grab. Skipping them does not block the story, but some optional content is missable once the chapter ends, so check the <a href="/rewards/">rewards page</a> checklist before the finale.</p>
+        </div>
+        <div class="h3-card">
         <h3>Small tasks on the Story list</h3>
         <p>Small tasks are short jobs on the in-game Story list, such as motel errands and supply runs. They are smaller than full missions and are listed separately here; step-by-step help for them is on the <a href="/walkthrough/">walkthrough page</a>.</p>
+        </div>
       </div>
     </section>
     <!-- ================= ALL MISSIONS AND CHAPTERS IN GTA 6 ================= -->
@@ -846,8 +858,10 @@ button,input{ font:inherit; }
       <div class="narrow">
         <h2>GTA 6 Chapter 2 Missions</h2>
         <p>For every Chapter 2 mission covered on this page, see the <a href="#mission-list">complete Chapter 2 mission list in order</a> above.</p>
+        <div class="h3-card">
         <h3>All Chapter 2 Main Missions (Paradise Lost)</h3>
         <p>The main missions of Paradise Lost are marked in the <a href="#mission-list">complete Chapter 2 mission list in order</a> above. For explanations of the Chapter 2 story, go to the <a href="/ending-explained/">ending explained page</a>.</p>
+        </div>
       </div>
     </section>
     <!-- ================= RELATED GUIDES ================= -->
