@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="robots" content="noindex, follow">
+
 <meta name="description" content="About this website: independent guides to Chapter 2, following Jason Duval and Lucia Caminos through Port Gellhorn and the Starlet Motel.">
 <link rel="canonical" href="https://gta6chapter2.vercel.app/about-us/">
 <meta property="og:type" content="website">
@@ -281,8 +281,12 @@ button,input{ font:inherit; }
   letter-spacing:.01em;
   margin-bottom:28px;
 }
-.section h2.boxed{
-  display:inline-block;
+h2.boxed{
+  display:block;
+  width:fit-content;
+  margin-left:auto;
+  margin-right:auto;
+  text-align:center;
   font-size:clamp(24px, 3vw, 30px);
   border:2px solid #fff;
   border-radius:7px;
@@ -744,7 +748,7 @@ button,input{ font:inherit; }
 
     <!-- ================= WHAT THIS WEBSITE COVERS ================= -->
     <section aria-labelledby="what-we-cover">
-      <h2>What This Website Covers</h2>
+      <h2 class="boxed">What This Website Covers</h2>
       <p>Each part of Chapter 2 has its own page, so you can go straight to what you need:</p>
       <ul>
         <li><a href="/missions/">The mission list</a>, in order, with main missions marked against optional missions and small tasks.</li>
@@ -759,20 +763,20 @@ button,input{ font:inherit; }
 
     <!-- ================= HOW THE GUIDES ARE WRITTEN ================= -->
     <section aria-labelledby="how-written">
-      <h2>How the Guides Are Written</h2>
+      <h2 class="boxed">How the Guides Are Written</h2>
       <p>The guides are written in a direct voice, answering the question under each heading as plainly as possible. Where something is not settled, the page says so in plain words instead of presenting a guess as a fact.</p>
       <p>Nothing here is copied from another website. The headings, wording and structure are this website's own.</p>
     </section>
 
     <!-- ================= NOT AFFILIATED ================= -->
     <section aria-labelledby="not-affiliated">
-      <h2>Not Affiliated With Rockstar</h2>
+      <h2 class="boxed">Not Affiliated With Rockstar</h2>
       <p>This website is an independent guide site. It is not the official website for the game, and it is not affiliated with or endorsed by Rockstar Games. The game and its characters are the property of their respective owners.</p>
     </section>
 
     <!-- ================= RELATED GUIDES ================= -->
     <section aria-labelledby="related-guides">
-      <h2>Related Guides</h2>
+      <h2 class="boxed">Related Guides</h2>
       <ul>
         <li><a href="/missions/">Mission list</a></li>
         <li><a href="/walkthrough/">Walkthrough</a></li>

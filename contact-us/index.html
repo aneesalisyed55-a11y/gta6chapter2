@@ -5,7 +5,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="Contact the team behind this Chapter 2 guide website by email. Send corrections, questions, or removal requests to the address on this page.">
-<meta name="robots" content="noindex, follow">
+
 <link rel="canonical" href="https://gta6chapter2.vercel.app/contact-us/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Contact Us">
@@ -281,8 +281,12 @@ button,input{ font:inherit; }
   letter-spacing:.01em;
   margin-bottom:28px;
 }
-.section h2.boxed{
-  display:inline-block;
+h2.boxed{
+  display:block;
+  width:fit-content;
+  margin-left:auto;
+  margin-right:auto;
+  text-align:center;
   font-size:clamp(24px, 3vw, 30px);
   border:2px solid #fff;
   border-radius:7px;
@@ -742,13 +746,13 @@ button,input{ font:inherit; }
     </section>
 
     <section aria-labelledby="how-to-reach">
-      <h2>How to Reach Us</h2>
+      <h2 class="boxed">How to Reach Us</h2>
       <p>Email: <a href="mailto:gta6chapter2@gmail.com">gta6chapter2@gmail.com</a></p>
       <p>Messages are read by the team behind this website. Please allow time for a reply.</p>
     </section>
 
     <section aria-labelledby="what-to-include">
-      <h2>What to Include in Your Message</h2>
+      <h2 class="boxed">What to Include in Your Message</h2>
       <p>To help with a fast answer, please include:</p>
       <ul>
         <li>The page and heading your message is about.</li>
@@ -758,12 +762,12 @@ button,input{ font:inherit; }
     </section>
 
     <section aria-labelledby="corrections">
-      <h2>Corrections</h2>
+      <h2 class="boxed">Corrections</h2>
       <p>Corrections are welcome. A page is changed only after the correction has been checked, so that wrong information is not replaced with another guess.</p>
     </section>
 
     <section aria-labelledby="removal-requests">
-      <h2>Removal Requests</h2>
+      <h2 class="boxed">Removal Requests</h2>
       <p>For copyright removal requests, please use the <a href="/dmca/">removal request page</a>, which lists everything a notice must include.</p>
       <p>To learn more about this website, see the <a href="/about-us/">about page</a>.</p>
     </section>
