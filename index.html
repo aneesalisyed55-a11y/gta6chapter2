@@ -8,7 +8,12 @@
   gtag('js', new Date());
 </script>
 <meta charset="UTF-8">
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/poppins/v24/pxiByp8kv8JHgFVrLDD4Z1xlFQ.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/poppins/v24/pxiEyp8kv8JHgFVrJJfecg.woff2">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="google-site-verification" content="qyMU4-IdzEGvAvwxyam4aVYyklIpkbGiRNMRZV3Uz0c" />
 <meta name="description" content="Get everything you need for GTA 6 Chapter 2 in one place. Full mission list, characters, locations, rewards, and ending explained">
@@ -33,6 +38,7 @@
    ============================================================ */
 
 /* ---------- Design tokens ---------- */
+@font-face{font-family:"Poppins Fallback";src:local("Arial");ascent-override:105%;descent-override:35%;line-gap-override:10%;size-adjust:97.44%;font-display:swap}
 :root{
   /* Surfaces */
   --bg:            #060612;
@@ -70,7 +76,7 @@
   --header-h:      78px;
   --gutter:        20px;
   /* Type */
-  --font: "Poppins", "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font: "Poppins", "Poppins Fallback", "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
   --lh-body:       1.6;
 }
 
@@ -806,9 +812,9 @@ h2.boxed{
         <h1>GTA 6 <span class="accent">Chapter 2</span> (Paradise Lost): Everything You Need to Know</h1>
         <p class="lede">GTA 6 Chapter 2, known as <strong>Paradise Lost</strong>, is an important part of the main story in Grand Theft Auto VI. It continues the journey of Jason Duval and Lucia Caminos across the fictional state of Leonida, shifting the narrative to a different environment and bringing new developments into both protagonists&rsquo; lives.</p>
         <div class="hero-cards">
-          <div class="hero-card"><div class="hero-card__media"><img src="assets/hero-card-balance.webp" alt="Jason and Lucia walking toward a neon-lit coastal motel at sunset" width="1920" height="1280" loading="lazy" decoding="async"></div><div class="hero-card__body"><p><strong>A new balance</strong>The chapter changes the balance between story progression, exploration, criminal activities, and character development.</p></div></div>
-          <div class="hero-card"><div class="hero-card__media"><img src="assets/hero-card-setting.webp" alt="Aerial view of a faded coastal town and marshland at sunset" width="1920" height="1280" loading="lazy" decoding="async"></div><div class="hero-card__body"><p><strong>Where it sits</strong>Whether you are playing the main storyline for the first time or checking the details before continuing your save, knowing where this chapter sits in the wider game makes it easier to follow.</p></div></div>
-          <div class="hero-card"><div class="hero-card__media"><img src="assets/hero-card-covers.webp" alt="Motel courtyard with parked cars and an open garage workshop at dusk" width="1920" height="1280" loading="lazy" decoding="async"></div><div class="hero-card__body"><p><strong>What this page covers</strong>What Chapter 2 is about, where it fits into the overall narrative, what sets its gameplay experience apart, and what to consider before you progress: missions, characters, locations, and optional activities.</p></div></div>
+          <div class="hero-card"><div class="hero-card__media"><img src="assets/hero-card-balance.webp" alt="Jason and Lucia walking toward a neon-lit coastal motel at sunset" width="720" height="480" loading="lazy" decoding="async"></div><div class="hero-card__body"><p><strong>A new balance</strong>The chapter changes the balance between story progression, exploration, criminal activities, and character development.</p></div></div>
+          <div class="hero-card"><div class="hero-card__media"><img src="assets/hero-card-setting.webp" alt="Aerial view of a faded coastal town and marshland at sunset" width="720" height="480" loading="lazy" decoding="async"></div><div class="hero-card__body"><p><strong>Where it sits</strong>Whether you are playing the main storyline for the first time or checking the details before continuing your save, knowing where this chapter sits in the wider game makes it easier to follow.</p></div></div>
+          <div class="hero-card"><div class="hero-card__media"><img src="assets/hero-card-covers.webp" alt="Motel courtyard with parked cars and an open garage workshop at dusk" width="720" height="480" loading="lazy" decoding="async"></div><div class="hero-card__body"><p><strong>What this page covers</strong>What Chapter 2 is about, where it fits into the overall narrative, what sets its gameplay experience apart, and what to consider before you progress: missions, characters, locations, and optional activities.</p></div></div>
         </div>
       </div>
     </section>
