@@ -2,4 +2,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://gta6chapter2.vercel.app/sitemap.xml
+Sitemap: https://gta6chapter2.com/sitemap.xml
